@@ -1,60 +1,85 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phrasal Verb Live</title><link rel="stylesheet" href="/style.css"></head><body>
+<div id="top"></div>
 <div id="app"></div>
+<script src="/common.js"></script>
 <script src="/music.js"></script>
 <script>
-const app=document.getElementById('app');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const params=new URLSearchParams(location.search);
-let code=params.get('code')||'',pid=null,es=null,answered=false;
-const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
-const boardHtml=(b,me)=>b.map((p,i)=>`<div class="row ${p.afk?'afk':''}"><span>${i+1}. ${esc(p.name)}${p.name===me?' (you)':''}${p.afk?' · AFK':''}</span><b>${p.score}</b></div>`).join('');
-let myName='';
-let flashT=null;
-function clearFlash(){clearTimeout(flashT);document.body.classList.remove('flash');}
-function flashAfter(time,left){clearFlash();flashT=setTimeout(()=>document.body.classList.add('flash'),Math.max(0,left-0.2*time)*1000);}
-function joinScreen(err){
- app.innerHTML=`<h1>Phrasal Verb Live</h1><div><input id="c" placeholder="Game code" inputmode="numeric" maxlength="6" value="${esc(code)}"><br><input id="n" placeholder="Your name" maxlength="16" value="${esc(myName)}"><br><button id="go">Join</button><p class="bad">${err?esc(err):''}</p></div>`;
- document.getElementById('go').onclick=async()=>{
-  code=document.getElementById('c').value.trim();myName=document.getElementById('n').value;
-  const r=await post('/api/join',{code,name:myName});
-  if(r.error)return joinScreen(r.error);
-  pid=r.pid;myName=r.name;sessionStorage.setItem('pv',JSON.stringify({code,pid,name:myName}));connect();};
+const app = $('app');
+const params = new URLSearchParams(location.search);
+let code = params.get('code') || '', pid = null, es = null, answered = false, myName = '';
+function joinScreen(err) {
+  clearTrack(); stopTimer();
+  app.innerHTML = `<h1>Phrasal Verb Live</h1><div><input id="c" placeholder="Game code" inputmode="numeric" maxlength="6" value="${esc(code)}"><br><input id="n" placeholder="Your name" maxlength="16" value="${esc(myName)}"><br><button id="go">Join</button><p class="bad">${err ? esc(err) : ''}</p></div>`;
+  $('go').onclick = async () => {
+    code = $('c').value.trim(); myName = $('n').value;
+    const r = await post('/api/join', { code, name: myName });
+    if (r.error) return joinScreen(r.error);
+    pid = r.pid; myName = r.name; sessionStorage.setItem('pv', JSON.stringify({ code, pid, name: myName })); connect();
+  };
 }
-function timerBar(sec,left){
- const b=document.getElementById('b');if(!b)return;
- b.style.transition='none';b.style.width=(100*left/sec)+'%';
- setTimeout(()=>{b.style.transition=`width ${left}s linear`;b.style.width='0%'},50);
+function lockOptions(btn) {
+  document.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x !== btn) x.classList.add('dim'); });
 }
-function connect(){
- if(es)es.close();
- es=new EventSource(`/api/events?code=${code}&pid=${pid}`);
- es.addEventListener('gone',()=>{es.close();sessionStorage.removeItem('pv');joinScreen('Game ended or not found. Rejoin with your name to continue.')});
- es.addEventListener('lobby',e=>{const d=JSON.parse(e.data);clearFlash();
-  app.innerHTML=`<h1>You're in, ${esc(myName)}!</h1><p>Waiting for the host to start…</p><div class="chips">${d.players.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`;});
- es.addEventListener('question',e=>{
-  const d=JSON.parse(e.data);answered=d.picked!==null&&d.picked!==undefined;
-  const prompt=d.kind==='sentence'?`Which one fits the blank?<div class="q">${esc(d.text)}</div>`:`Which phrasal verb means:<div class="q">${esc(d.meaning)}</div>`;
-  app.innerHTML=`<div class="small">Question ${d.n}/${d.total} · <span id="pg">${d.answered} / ${Math.max(d.active,d.answered)} answered</span></div><div class="bar"><i id="b"></i></div>${d.afk?'<div class="banner">You were marked AFK. Tap an answer to rejoin.</div>':''}<div class="card">${prompt}</div><div class="opts">${d.options.map((o,i)=>`<button class="opt o${i} ${answered&&d.picked!==i?'dim':''}" data-i="${i}" ${answered?'disabled':''}>${esc(o)}</button>`).join('')}</div><div id="st" class="small">${answered?'Answer locked in!':''}</div>`;
-  timerBar(d.time,d.left);flashAfter(d.time,d.left);
-  document.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{
-   if(answered)return;answered=true;
-   document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('dim')});
-   document.getElementById('st').textContent='Answer locked in!';
-   const r=await post('/api/answer',{code,pid,choice:+b.dataset.i});
-   if(r.error)document.getElementById('st').textContent='Too late!';});
- });
- es.addEventListener('progress',e=>{const d=JSON.parse(e.data),x=document.getElementById('pg');if(x)x.textContent=`${d.answered} / ${Math.max(d.active,d.answered)} answered`;});
- es.addEventListener('reveal',e=>{
-  clearFlash();const d=JSON.parse(e.data),y=d.you||{};
-  const msg=y.choice===null||y.choice===undefined?'<h2 class="bad">Time\'s up!</h2>':y.ok?`<h2 class="good">Correct! +${y.pts}</h2>`:'<h2 class="bad">Not quite</h2>';
-  const head=d.kind==='sentence'?`<div class="q">${esc(d.sentence.before)}<mark>${esc(d.sentence.hit)}</mark>${esc(d.sentence.after)}</div>`:`<div class="q">${esc(d.meaning)}</div>`;
-  app.innerHTML=`<div class="card">${msg}${head}<div>Score <b>${d.score}</b> · Rank <b>#${d.rank}</b> of ${d.of}</div></div>${d.afk?'<div class="banner">You are marked AFK. Answer the next question to rejoin.</div>':''}<div class="opts">${d.options.map((o,i)=>`<div class="opt o${i} ${o.correct?'correct':'wrong'} ${y.choice===i?'mine':''}"><b>${esc(o.verb)}</b><small>${o.meanings.map(esc).join(' · ')}</small></div>`).join('')}</div><div class="card"><b>Top 5</b>${boardHtml(d.top,myName)}</div><div class="small">${d.last?'Final results next…':'Next question coming…'}</div>`;
- });
- es.addEventListener('end',e=>{
-  clearFlash();const d=JSON.parse(e.data);
-  app.innerHTML=`<h1>Final results 🏆</h1><div class="card">${boardHtml(d.board,myName)}</div><p class="small">Waiting for the host to start a new game…</p>`;
- });
+function connect() {
+  if (es) es.close();
+  es = new EventSource(`/api/events?code=${code}&pid=${pid}`);
+  const on = (n, f) => es.addEventListener(n, e => f(JSON.parse(e.data)));
+  es.addEventListener('gone', () => { es.close(); sessionStorage.removeItem('pv'); joinScreen('Game ended or not found. Rejoin with your name to continue.'); });
+
+  on('lobby', d => {
+    stopTimer(); clearTrack();
+    app.innerHTML = `<h1>You're in, ${esc(myName)}!</h1><p>${d.settings.mode === 'race' ? '🏁 Race mode' : 'Live quiz'} · waiting for the host to start…</p><div class="chips">${d.players.map(p => `<span>${esc(p)}</span>`).join('')}</div>`;
+  });
+
+  // ----- classic mode -----
+  on('question', d => {
+    answered = d.picked !== null && d.picked !== undefined;
+    app.innerHTML = `<div class="hd"><div class="small">Question ${d.n}/${d.total} · <span id="pg">${d.answered} / ${Math.max(d.active, d.answered)} answered</span></div><div id="num" class="num"></div></div>${barHtml(d.time, d.left)}${d.afk ? '<div class="banner">You were marked AFK. Tap an answer to rejoin.</div>' : ''}<div class="card">${promptHtml(d)}</div><div class="opts">${d.options.map((o, i) => `<button class="opt o${i} ${answered && d.picked !== i ? 'dim' : ''}" data-i="${i}" ${answered ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div><div id="st" class="small">${answered ? 'Answer locked in!' : ''}</div>`;
+    runTimer(d.time, d.left);
+    document.querySelectorAll('.opt').forEach(b => b.onclick = async () => {
+      if (answered) return; answered = true; lockOptions(b);
+      $('st').textContent = 'Answer locked in!';
+      const r = await post('/api/answer', { code, pid, choice: +b.dataset.i });
+      if (r.error) $('st').textContent = 'Too late!';
+    });
+  });
+  on('progress', d => { const x = $('pg'); if (x) x.textContent = `${d.answered} / ${Math.max(d.active, d.answered)} answered`; });
+  on('reveal', d => {
+    stopTimer(); const y = d.you || {};
+    const msg = y.choice === null || y.choice === undefined ? '<h2 class="bad">Time\'s up!</h2>' : y.ok ? `<h2 class="good">Correct! +${y.pts}</h2>` : '<h2 class="bad">Not quite</h2>';
+    app.innerHTML = `<div class="card">${msg}${headSentence(d)}<div>Score <b>${d.score}</b> · Rank <b>#${d.rank}</b> of ${d.of}</div></div>${d.afk ? '<div class="banner">You are marked AFK. Answer the next question to rejoin.</div>' : ''}${revealOpts(d.options, y.choice)}<div class="card lb"><b>Top 5</b>${boardHtml(d.top, myName)}</div><div class="small">${d.last ? 'Final results next…' : 'Next question coming…'}</div>`;
+  });
+  on('end', d => {
+    stopTimer();
+    app.innerHTML = `<h1>Final results 🏆</h1><div class="card">${boardHtml(d.board, myName)}</div><p class="small">Waiting for the host to start a new game…</p>`;
+  });
+
+  // ----- race mode -----
+  on('rp', d => drawTrack(d, myName));
+  on('rq', d => {
+    stopTimer(); answered = false;
+    app.innerHTML = `<div class="hd"><div class="small">Correct ${d.correct}/${d.total} · Penalties ${d.penalties}</div></div><div class="card">${promptHtml(d)}</div><div class="opts">${d.options.map((o, i) => `<button class="opt o${i}" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="st" class="small"></div>`;
+    document.querySelectorAll('.opt').forEach(b => b.onclick = async () => {
+      if (answered) return; answered = true; lockOptions(b); b.id = 'picked';
+      const r = await post('/api/ranswer', { code, pid, choice: +b.dataset.i });
+      if (r.error) answered = false;
+    });
+  });
+  on('rok', d => { const b = $('picked'); if (b) { b.classList.remove('dim'); b.classList.add('okflash'); } });
+  on('rw', d => {
+    answered = true;
+    app.innerHTML = `<div class="hd"><div class="small">❌ Wrong! Penalty…</div><div id="num" class="num"></div></div><div class="card">${headSentence(d)}</div>${revealOpts(d.options, d.picked)}<div class="small">That question will come back later.</div>`;
+    countdown(d.left);
+  });
+  on('rf', d => {
+    stopTimer();
+    app.innerHTML = `<h1>🏁 You finished #${d.place}!</h1><div class="card"><div class="q">Time ${fmt(d.time)}</div></div><p class="small">Waiting for the others…</p>`;
+  });
+  on('rend', d => {
+    stopTimer();
+    app.innerHTML = `<h1>🏆 Race results</h1><div class="card">${rankHtml(d, myName)}</div><p class="small">Waiting for the host to start a new game…</p>`;
+  });
 }
-const saved=JSON.parse(sessionStorage.getItem('pv')||'null');
-if(saved&&(!code||saved.code===code)){code=saved.code;pid=saved.pid;myName=saved.name;connect();}else joinScreen();
+const saved = JSON.parse(sessionStorage.getItem('pv') || 'null');
+if (saved && (!code || saved.code === code)) { code = saved.code; pid = saved.pid; myName = saved.name; connect(); } else joinScreen();
 </script></body></html>

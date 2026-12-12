@@ -5,7 +5,7 @@ const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const MAX_MISSES = 3;                       // AFK once a player has missed MORE than this many in a row
-const LIMITS = { answerTime: [5, 120, 20], revealTime: [3, 60, 8], count: [3, 50, 15] }; // [min, max, default]
+const LIMITS = { answerTime: [5, 120, 20], revealTime: [3, 60, 8], count: [3, 50, 15], penalty: [0, 15, 3] }; // [min, max, default]
 
 let DATA;
 try { DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'phrasal_verbs.json'), 'utf8')); }
@@ -195,7 +195,16 @@ function syncTo(r, res, p) {
   if (r.state === 'lobby') send(res, 'lobby', lobbyPayload(r));
   else if (r.state === 'question') send(res, 'question', questionPayload(r, p));
   else if (r.state === 'reveal') send(res, 'reveal', revealPayload(r, p));
-  else if (r.state === 'end') send(res, 'end', endPayload(r));
+  else if (r.state === 'race') {
+    send(res, 'rp', rpPayload(r));
+    const rc = p && p.race;
+    if (rc) {
+      if (rc.place) send(res, 'rf', rfPayload(r, p));
+      else if (rc.cur) send(res, 'rq', rqPayload(r, p));
+      else if (rc.wrong && rc.penaltyUntil > Date.now()) send(res, 'rw', rwPayload(p));
+    }
+  }
+  else if (r.state === 'end') send(res, r.mode === 'race' ? 'rend' : 'end', r.mode === 'race' ? rendPayload(r) : endPayload(r));
 }
 
 function startQuestion(r) {
@@ -256,9 +265,92 @@ function startGame(r, count) {
   clearTimeout(r.timer);
   r.settings.count = clamp('count', count, r.settings.count);
   const ids = pickEntries(r, r.settings.count);
+  r.mode = 'classic';
   r.questions = ids.map(buildQuestion);
   r.index = 0;
   startQuestion(r);
+}
+
+
+// ---------- race mode ----------
+const ICONS = ['🚗', '🏎️', '🚀', '🛵', '🚲', '🐢', '🐇', '🦄', '🐎', '🛸', '🦊', '🐸', '🐼', '🦁', '🐙', '🐧', '🦖', '🚁', '⛵', '🛴', '🚜', '🐌', '🦆', '🐝'];
+const pickIcon = r => { const used = new Set(players(r).map(([, p]) => p.icon)); return ICONS.find(i => !used.has(i)) || ICONS[players(r).length % ICONS.length]; };
+const raceTotal = r => r.questions.length;
+function initRacer(r, p) {
+  if (p.race) clearTimeout(p.race.timer);
+  p.race = { queue: shuffle(r.questions.map((_, i) => i)), cur: null, correct: 0, penalties: 0, place: 0, finishedAt: 0, lastAt: Date.now(), timer: null, penaltyUntil: 0, wrong: null };
+}
+const rpPayload = r => ({ total: raceTotal(r), elapsed: Date.now() - r.raceStart,
+  players: players(r).map(([, p]) => ({ name: p.name, icon: p.icon, correct: p.race ? p.race.correct : 0, place: p.race ? p.race.place : 0, online: !!p.res })) });
+function broadcastRp(r) { const d = rpPayload(r); send(r.host, 'rp', d); players(r).forEach(([, p]) => send(p.res, 'rp', d)); }
+function rqPayload(r, p) {
+  const { qi, perm } = p.race.cur, q = r.questions[qi];
+  return { n: p.race.correct + 1, total: raceTotal(r), correct: p.race.correct, penalties: p.race.penalties, kind: q.kind, meaning: q.meaning,
+    text: q.kind === 'sentence' ? q.sentence.before + '___' + q.sentence.after : null, options: perm.map(i => q.options[i]) };
+}
+const rwPayload = p => Object.assign({}, p.race.wrong, { left: Math.max(0, p.race.penaltyUntil - Date.now()) });
+const rfPayload = (r, p) => ({ place: p.race.place, time: p.race.finishedAt, total: raceTotal(r) });
+function serveRace(r, p) {
+  const rc = p.race; if (!rc) return;
+  clearTimeout(rc.timer);
+  if (r.state !== 'race' || rc.place || !rc.queue.length) return;
+  const qi = rc.queue.shift();
+  rc.cur = { qi, perm: shuffle(r.questions[qi].options.map((_, i) => i)) }; rc.wrong = null;
+  send(p.res, 'rq', rqPayload(r, p));
+}
+function raceAnswer(r, p, choice) {
+  const rc = p.race;
+  if (!rc || !rc.cur) return { error: 'wait' };
+  const { qi, perm } = rc.cur;
+  if (!Number.isInteger(choice) || choice < 0 || choice >= perm.length) return { error: 'Invalid' };
+  const q = r.questions[qi], ok = perm[choice] === q.correct;
+  rc.cur = null; rc.lastAt = Date.now();
+  if (ok) {
+    rc.correct++;
+    if (rc.correct >= raceTotal(r)) {
+      rc.place = ++r.finishCount; rc.finishedAt = Date.now() - r.raceStart;
+      send(p.res, 'rf', rfPayload(r, p)); broadcastRp(r); checkRaceEnd(r);
+      return { ok: true, correct: true };
+    }
+    send(p.res, 'rok', { choice }); broadcastRp(r);
+    rc.timer = setTimeout(() => serveRace(r, p), 450);
+    return { ok: true, correct: true };
+  }
+  rc.penalties++;
+  rc.queue.splice(Math.min(rc.queue.length, 2 + crypto.randomInt(3)), 0, qi);   // the missed question comes back later
+  const ms = r.settings.penalty * 1000;
+  rc.penaltyUntil = Date.now() + ms;
+  rc.wrong = { kind: q.kind, meaning: q.meaning, sentence: q.sentence, picked: choice, correct: perm.indexOf(q.correct), penalty: ms,
+    options: perm.map(i => ({ verb: q.options[i], meanings: q.optMeanings[i], correct: i === q.correct })) };
+  send(p.res, 'rw', rwPayload(p));
+  rc.timer = setTimeout(() => serveRace(r, p), ms);
+  return { ok: true, correct: false };
+}
+function raceRanking(r) {
+  return players(r).map(([, p]) => ({ name: p.name, icon: p.icon, correct: p.race ? p.race.correct : 0, place: p.race ? p.race.place : 0, time: p.race ? p.race.finishedAt : 0, lastAt: p.race ? p.race.lastAt : 0 }))
+    .sort((a, b) => (a.place && b.place) ? a.place - b.place : a.place ? -1 : b.place ? 1 : b.correct - a.correct || a.lastAt - b.lastAt)
+    .map((x, i) => ({ name: x.name, icon: x.icon, correct: x.correct, place: x.place, time: x.time, rank: i + 1 }));
+}
+const rendPayload = r => ({ total: raceTotal(r), ranking: r.raceRanking || raceRanking(r) });
+function endRace(r) {
+  if (r.state !== 'race') return;
+  players(r).forEach(([, p]) => { if (p.race) clearTimeout(p.race.timer); });
+  r.raceRanking = raceRanking(r); r.state = 'end';
+  const d = rendPayload(r); send(r.host, 'rend', d); players(r).forEach(([, p]) => send(p.res, 'rend', d));
+}
+function checkRaceEnd(r) {
+  if (r.state !== 'race') return;
+  const online = players(r).filter(([, p]) => p.res);
+  if (online.length && online.every(([, p]) => p.race && p.race.place)) endRace(r);
+}
+function startRace(r, count) {
+  clearTimeout(r.timer);
+  r.settings.count = clamp('count', count, r.settings.count);
+  r.questions = pickEntries(r, r.settings.count).map(buildQuestion);
+  r.mode = 'race'; r.state = 'race'; r.raceStart = Date.now(); r.finishCount = 0; r.raceRanking = null;
+  players(r).forEach(([, p]) => initRacer(r, p));
+  broadcastRp(r);
+  players(r).forEach(([, p]) => serveRace(r, p));
 }
 
 // ---------- http ----------
@@ -272,7 +364,8 @@ function readBody(req) {
 const json = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)); };
 const hostRoom = body => { const r = rooms[body.code]; return r && r.hostKey === body.hostKey ? r : null; };
 function applySettings(r, b) {
-  ['answerTime', 'revealTime', 'count'].forEach(k => { if (b[k] !== undefined) r.settings[k] = clamp(k, b[k], r.settings[k]); });
+  ['answerTime', 'revealTime', 'count', 'penalty'].forEach(k => { if (b[k] !== undefined) r.settings[k] = clamp(k, b[k], r.settings[k]); });
+  if (r.state === 'lobby' && (b.mode === 'classic' || b.mode === 'race')) r.settings.mode = b.mode;
 }
 
 const server = http.createServer(async (req, res) => {
@@ -283,7 +376,7 @@ const server = http.createServer(async (req, res) => {
     const b = await readBody(req);
     if (p === '/api/create') {
       const code = newCode(), hostKey = id();
-      rooms[code] = { code, hostKey, host: null, players: {}, state: 'lobby', questions: [], index: 0, answers: {}, used: new Set(), settings: { answerTime: LIMITS.answerTime[2], revealTime: LIMITS.revealTime[2], count: LIMITS.count[2] }, created: Date.now(), touched: Date.now() };
+      rooms[code] = { code, hostKey, host: null, players: {}, state: 'lobby', questions: [], index: 0, answers: {}, used: new Set(), settings: { mode: 'classic', answerTime: LIMITS.answerTime[2], revealTime: LIMITS.revealTime[2], count: LIMITS.count[2], penalty: LIMITS.penalty[2] }, created: Date.now(), touched: Date.now() };
       applySettings(rooms[code], b);
       return json(res, 200, { code, hostKey });
     }
@@ -300,7 +393,8 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, { pid, resumed: true, name: x.name });
       }
       const pid = id();
-      r.players[pid] = { name: nm, score: 0, res: null, misses: 0, afk: false, choice: null, lastOk: false, lastPts: 0 };
+      r.players[pid] = { name: nm, score: 0, res: null, misses: 0, afk: false, choice: null, lastOk: false, lastPts: 0, icon: pickIcon(r), race: null };
+      if (r.state === 'race') { initRacer(r, r.players[pid]); serveRace(r, r.players[pid]); }
       return json(res, 200, { pid, resumed: false, name: nm });
     }
     if (p === '/api/start') {
@@ -308,12 +402,13 @@ const server = http.createServer(async (req, res) => {
       if (r.state !== 'lobby') return json(res, 400, { error: 'Already started' });
       applySettings(r, b);
       if (!players(r).some(([, x]) => x.res)) return json(res, 400, { error: 'Wait for at least one player to join.' });
-      startGame(r, r.settings.count);
+      if (r.settings.mode === 'race') startRace(r, r.settings.count); else startGame(r, r.settings.count);
       return json(res, 200, { ok: true });
     }
     if (p === '/api/settings') {
       const r = hostRoom(b); if (!r) return json(res, 403, { error: 'Not allowed' });
       applySettings(r, b);
+      if (b.mode && r.state === 'lobby') broadcastLobby(r);
       return json(res, 200, r.settings);
     }
     if (p === '/api/skip') {
@@ -325,10 +420,20 @@ const server = http.createServer(async (req, res) => {
       const r = hostRoom(b); if (!r) return json(res, 403, { error: 'Not allowed' });
       clearTimeout(r.timer);
       applySettings(r, b);
-      for (const [pid, x] of players(r)) { if (!x.res) delete r.players[pid]; else { x.score = 0; x.misses = 0; x.afk = false; x.choice = null; x.lastOk = false; x.lastPts = 0; } }
-      r.state = 'lobby'; r.questions = []; r.answers = {}; r.index = 0;
+      for (const [pid, x] of players(r)) { if (x.race) clearTimeout(x.race.timer); x.race = null; if (!x.res) delete r.players[pid]; else { x.score = 0; x.misses = 0; x.afk = false; x.choice = null; x.lastOk = false; x.lastPts = 0; } }
+      r.state = 'lobby'; r.questions = []; r.answers = {}; r.index = 0; r.raceRanking = null;
       broadcastLobby(r);
       return json(res, 200, { ok: true });
+    }
+    if (p === '/api/endrace') {
+      const r = hostRoom(b); if (!r) return json(res, 403, { error: 'Not allowed' });
+      endRace(r);
+      return json(res, 200, { ok: true });
+    }
+    if (p === '/api/ranswer') {
+      const r = rooms[b.code]; const x = r && r.players[b.pid];
+      if (!x || r.state !== 'race') return json(res, 400, { error: 'Closed' });
+      return json(res, 200, raceAnswer(r, x, b.choice));
     }
     if (p === '/api/answer') {
       const r = rooms[b.code]; const x = r && r.players[b.pid];
@@ -363,12 +468,12 @@ const server = http.createServer(async (req, res) => {
       x.res = res;
       send(res, 'joined', { name: x.name });
       syncTo(r, res, x);
-      if (r.state === 'lobby') broadcastLobby(r); else checkAllAnswered(r);
+      if (r.state === 'lobby') broadcastLobby(r); else if (r.state === 'race') broadcastRp(r); else checkAllAnswered(r);
       req.on('close', () => {
         clearInterval(hb);
         if (r.players[pid] && r.players[pid].res === res) {
           r.players[pid].res = null;
-          if (r.state === 'lobby') broadcastLobby(r); else checkAllAnswered(r);
+          if (r.state === 'lobby') broadcastLobby(r); else if (r.state === 'race') { broadcastRp(r); checkRaceEnd(r); } else checkAllAnswered(r);
         }
       });
     } else { send(res, 'gone', {}); clearInterval(hb); return res.end(); }
@@ -376,7 +481,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   const name = p === '/' ? 'index.html' : p === '/host' ? 'host.html' : path.basename(p);
-  const TYPES = { 'index.html': 'text/html; charset=utf-8', 'host.html': 'text/html; charset=utf-8', 'style.css': 'text/css', 'music.js': 'text/javascript' };
+  const TYPES = { 'index.html': 'text/html; charset=utf-8', 'host.html': 'text/html; charset=utf-8', 'style.css': 'text/css', 'music.js': 'text/javascript', 'common.js': 'text/javascript' };
   if (!TYPES[name]) { res.writeHead(404); return res.end('Not found'); }
   const found = [path.join(__dirname, 'public', name), path.join(__dirname, name)].find(f => fs.existsSync(f));
   if (!found) { res.writeHead(404); return res.end('Not found: ' + name + ' is missing from your repository'); }
