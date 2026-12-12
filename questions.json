@@ -1,0 +1,640 @@
+[
+ {
+  "s": "Hurry up or you will fall ___!",
+  "a": "behind",
+  "o": [
+   "behind",
+   "ahead",
+   "above",
+   "before"
+  ],
+  "m": "lag, go slower than scheduled"
+ },
+ {
+  "s": "She can fall ___ on her biology degree if acting fails.",
+  "a": "back",
+  "o": [
+   "back",
+   "front",
+   "down",
+   "away"
+  ],
+  "m": "use in case of emergency"
+ },
+ {
+  "s": "I had a falling ___ with my sister and we haven't talked since.",
+  "a": "out",
+  "o": [
+   "out",
+   "in",
+   "up",
+   "on"
+  ],
+  "m": "have an argument with (fall out with)"
+ },
+ {
+  "s": "My trip to Indonesia fell ___ because I couldn't save enough money.",
+  "a": "through",
+  "o": [
+   "through",
+   "across",
+   "along",
+   "into"
+  ],
+  "m": "fail to happen"
+ },
+ {
+  "s": "I don't feel ___ to going out tonight; I had a long day.",
+  "a": "up",
+  "o": [
+   "up",
+   "on",
+   "in",
+   "out"
+  ],
+  "m": "have the energy to do something (feel up to)"
+ },
+ {
+  "s": "I finally figured the joke ___. Now I understand why everybody laughed.",
+  "a": "out",
+  "o": [
+   "out",
+   "along",
+   "off",
+   "across"
+  ],
+  "m": "solve, understand"
+ },
+ {
+  "s": "Miguel filled ___ for me at the meeting because I was sick.",
+  "a": "in",
+  "o": [
+   "in",
+   "up",
+   "along",
+   "through"
+  ],
+  "m": "substitute for (fill in for)"
+ },
+ {
+  "s": "I filled ___ an application to rent the apartment.",
+  "a": "out",
+  "o": [
+   "out",
+   "off",
+   "away",
+   "through"
+  ],
+  "m": "complete (an application)"
+ },
+ {
+  "s": "Fill the car ___ with unleaded gas, please.",
+  "a": "up",
+  "o": [
+   "up",
+   "in",
+   "along",
+   "away"
+  ],
+  "m": "fill to the top"
+ },
+ {
+  "s": "Vicky's parents will be so mad when they find ___ she got a tattoo.",
+  "a": "out",
+  "o": [
+   "out",
+   "off",
+   "away",
+   "along"
+  ],
+  "m": "discover"
+ },
+ {
+  "s": "You need to work overtime to get ___ of schedule.",
+  "a": "ahead",
+  "o": [
+   "ahead",
+   "away",
+   "along",
+   "through"
+  ],
+  "m": "surpass (get ahead of)"
+ },
+ {
+  "s": "Do you and your sister get ___?",
+  "a": "along",
+  "o": [
+   "along",
+   "ahead",
+   "across",
+   "down"
+  ],
+  "m": "have a good relationship"
+ },
+ {
+  "s": "It's nearly impossible to get ___ on minimum wage.",
+  "a": "by",
+  "o": [
+   "by",
+   "along",
+   "down",
+   "away"
+  ],
+  "m": "survive with minimal resources"
+ },
+ {
+  "s": "Enough small talk. Let's get ___ to business.",
+  "a": "down",
+  "o": [
+   "down",
+   "along",
+   "out",
+   "away"
+  ],
+  "m": "get serious about a topic"
+ },
+ {
+  "s": "My sister gets ___ with everything! She rarely gets scolded.",
+  "a": "away",
+  "o": [
+   "away",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "do wrong and not be punished"
+ },
+ {
+  "s": "We need to get ___ the bus at the next stop.",
+  "a": "off",
+  "o": [
+   "off",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "leave a bus"
+ },
+ {
+  "s": "Ahmed got Abdul ___ at 5:30 by turning the music up.",
+  "a": "up",
+  "o": [
+   "up",
+   "along",
+   "through",
+   "ahead"
+  ],
+  "m": "cause someone to rise"
+ },
+ {
+  "s": "That white flower gives ___ a beautiful smell.",
+  "a": "off",
+  "o": [
+   "off",
+   "along",
+   "in",
+   "back"
+  ],
+  "m": "release (a smell, light)"
+ },
+ {
+  "s": "The police told the thief to give his gun ___.",
+  "a": "up",
+  "o": [
+   "up",
+   "along",
+   "across",
+   "through"
+  ],
+  "m": "surrender"
+ },
+ {
+  "s": "Don't trust him. He always goes ___ on his promises.",
+  "a": "back",
+  "o": [
+   "back",
+   "along",
+   "ahead",
+   "across"
+  ],
+  "m": "not keep one's word"
+ },
+ {
+  "s": "Our team is going ___ the gold medal.",
+  "a": "for",
+  "o": [
+   "for",
+   "up",
+   "off",
+   "away"
+  ],
+  "m": "try to achieve"
+ },
+ {
+  "s": "Let's check ___ the baby again before we go to sleep.",
+  "a": "on",
+  "o": [
+   "on",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "make sure something is OK"
+ },
+ {
+  "s": "The police are checking ___ on the bomb threats.",
+  "a": "up",
+  "o": [
+   "up",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "investigate (check up on)"
+ },
+ {
+  "s": "Cheer ___! Everything will be all right.",
+  "a": "up",
+  "o": [
+   "up",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "become cheerful"
+ },
+ {
+  "s": "She faints all the time. She always comes ___ after a few minutes.",
+  "a": "to",
+  "o": [
+   "to",
+   "up",
+   "along",
+   "across"
+  ],
+  "m": "regain consciousness"
+ },
+ {
+  "s": "She came ___ with a great proposal for the campaign.",
+  "a": "up",
+  "o": [
+   "up",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "produce or create an idea (come up with)"
+ },
+ {
+  "s": "Cut it ___! You're bothering me.",
+  "a": "out",
+  "o": [
+   "out",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "stop an action"
+ },
+ {
+  "s": "She cut him ___ before he said something he would regret.",
+  "a": "off",
+  "o": [
+   "off",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "interrupt someone speaking"
+ },
+ {
+  "s": "You need to cut ___ on your fat intake.",
+  "a": "down",
+  "o": [
+   "down",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "decrease the amount of"
+ },
+ {
+  "s": "You can count ___ Sarah.",
+  "a": "on",
+  "o": [
+   "on",
+   "ahead",
+   "across",
+   "along"
+  ],
+  "m": "depend/rely on"
+ },
+ {
+  "s": "The controversy about the president's affair finally died ___.",
+  "a": "down",
+  "o": [
+   "down",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "diminish in intensity"
+ },
+ {
+  "s": "Whales are in danger of dying ___.",
+  "a": "out",
+  "o": [
+   "out",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "become extinct"
+ },
+ {
+  "s": "Some Americans want to do ___ with the death penalty.",
+  "a": "away",
+  "o": [
+   "away",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "abolish (do away with)"
+ },
+ {
+  "s": "You made many mistakes, so do the report ___.",
+  "a": "over",
+  "o": [
+   "over",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "repeat"
+ },
+ {
+  "s": "The mother dressed her son ___ for skipping school.",
+  "a": "down",
+  "o": [
+   "down",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "reprimand severely"
+ },
+ {
+  "s": "We usually eat ___ instead of going out for dinner.",
+  "a": "in",
+  "o": [
+   "in",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "eat inside the home"
+ },
+ {
+  "s": "The heavy rains ate ___ at the sandstone cliffs.",
+  "a": "away",
+  "o": [
+   "away",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "gradually destroy, erode"
+ },
+ {
+  "s": "Meg dropped ___ yesterday after dinner.",
+  "a": "in",
+  "o": [
+   "in",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "visit unexpectedly"
+ },
+ {
+  "s": "Yuri isn't on the team any more. He dropped ___.",
+  "a": "out",
+  "o": [
+   "out",
+   "along",
+   "across",
+   "ahead"
+  ],
+  "m": "quit an organized activity"
+ },
+ {
+  "s": "This recipe calls ___ milk, not water.",
+  "a": "for",
+  "o": [
+   "for",
+   "up",
+   "off",
+   "away"
+  ],
+  "m": "require (call for)"
+ },
+ {
+  "s": "They called the picnic ___ because of the rain.",
+  "a": "off",
+  "o": [
+   "off",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "cancel"
+ },
+ {
+  "s": "I need to catch ___ on world events.",
+  "a": "up",
+  "o": [
+   "up",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "become up-to-date (catch up on)"
+ },
+ {
+  "s": "He checked ___ the new restaurant down the street.",
+  "a": "out",
+  "o": [
+   "out",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "investigate, take a look at"
+ },
+ {
+  "s": "How did your idea for the book come ___?",
+  "a": "about",
+  "o": [
+   "about",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "occur / happen"
+ },
+ {
+  "s": "They came ___ some lost Mayan ruins in the jungle.",
+  "a": "across",
+  "o": [
+   "across",
+   "ahead",
+   "along",
+   "away"
+  ],
+  "m": "discover by accident"
+ },
+ {
+  "s": "How did you come ___ that new Mercedes?",
+  "a": "by",
+  "o": [
+   "by",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "get, receive"
+ },
+ {
+  "s": "He came ___ a large sum of money when his aunt died.",
+  "a": "into",
+  "o": [
+   "into",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "inherit"
+ },
+ {
+  "s": "The ski resort is closing ___ for the summer.",
+  "a": "up",
+  "o": [
+   "up",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "close temporarily"
+ },
+ {
+  "s": "The rebels were closing ___ on the capital.",
+  "a": "in",
+  "o": [
+   "in",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "approach and threaten"
+ },
+ {
+  "s": "You need examples to back ___ your opinion.",
+  "a": "up",
+  "o": [
+   "up",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "give support"
+ },
+ {
+  "s": "Sam backed ___ of the agreement at the last second.",
+  "a": "out",
+  "o": [
+   "out",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "not keep a promise"
+ },
+ {
+  "s": "Violent protests broke ___ after the coup.",
+  "a": "out",
+  "o": [
+   "out",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "appear violently"
+ },
+ {
+  "s": "The burglar broke ___ the house at midnight.",
+  "a": "into",
+  "o": [
+   "into",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "enter unlawfully"
+ },
+ {
+  "s": "Day-to-day practice could bring ___ improvement.",
+  "a": "about",
+  "o": [
+   "about",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "cause to happen"
+ },
+ {
+  "s": "The children burned the house ___ while playing with matches.",
+  "a": "down",
+  "o": [
+   "down",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "destroy by fire"
+ },
+ {
+  "s": "You can calm the baby ___ by rocking her gently.",
+  "a": "down",
+  "o": [
+   "down",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "make someone relax"
+ },
+ {
+  "s": "He cared ___ the bird until its wing healed.",
+  "a": "for",
+  "o": [
+   "for",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "nurse someone or something"
+ },
+ {
+  "s": "He caught ___ after a few minutes.",
+  "a": "on",
+  "o": [
+   "on",
+   "ahead",
+   "along",
+   "across"
+  ],
+  "m": "slowly start to understand"
+ }
+]

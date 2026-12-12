@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phrasal Verb Live</title><link rel="stylesheet" href="/style.css"></head><body>
+<div id="app"></div>
+<script>
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const params=new URLSearchParams(location.search);
+let code=params.get('code')||'',pid=null,tick=null,answered=false;
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+function joinScreen(err){
+ app.innerHTML=`<h1>Phrasal Verb Live</h1><div><input id="c" placeholder="Game code" inputmode="numeric" maxlength="6" value="${esc(code)}"><br><input id="n" placeholder="Your name" maxlength="16"><br><button id="go">Join</button><p class="bad">${err?esc(err):''}</p></div>`;
+ document.getElementById('go').onclick=async()=>{
+  code=document.getElementById('c').value.trim();const name=document.getElementById('n').value;
+  const r=await post('/api/join',{code,name});
+  if(r.error)return joinScreen(r.error);
+  pid=r.pid;connect();};
+}
+function connect(){
+ const es=new EventSource(`/api/events?code=${code}&pid=${pid}`);
+ es.addEventListener('gone',()=>{es.close();joinScreen('Game ended or not found.')});
+ es.addEventListener('joined',e=>{app.innerHTML=`<h1>You're in, ${esc(JSON.parse(e.data).name)}!</h1><p>Waiting for the host to start…</p>`});
+ es.addEventListener('lobby',e=>{const d=JSON.parse(e.data);if(document.querySelector('.chips'))return;});
+ es.addEventListener('question',e=>{
+  const d=JSON.parse(e.data);answered=false;let t=d.time;clearInterval(tick);
+  app.innerHTML=`<div class="small">Question ${d.n}/${d.total}</div><div class="bar"><i id="b" style="width:100%"></i></div><div class="card q">${esc(d.text)}</div><div class="opts">${d.options.map((o,i)=>`<button class="opt o${i}" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="st" class="small"></div>`;
+  setTimeout(()=>{const b=document.getElementById('b');if(b){b.style.transitionDuration=d.time+'s';b.style.width='0%'}},50);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{
+   if(answered)return;answered=true;
+   document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('dim')});
+   document.getElementById('st').textContent='Answer locked in!';
+   await post('/api/answer',{code,pid,choice:+b.dataset.i});});
+ });
+ es.addEventListener('reveal',e=>{
+  const d=JSON.parse(e.data);
+  const msg=!d.you?'<h1 class="bad">Time\'s up!</h1>':d.you.ok?`<h1 class="good">Correct! +${d.you.pts}</h1>`:'<h1 class="bad">Wrong</h1>';
+  app.innerHTML=`<div class="card">${msg}<div class="q">${esc(d.sentence)}</div><div>${esc(d.meaning)}</div><hr><div>Score: <b>${d.score}</b> · Rank: <b>#${d.rank}</b></div></div><div class="small">${d.last?'Final results next…':'Next question coming…'}</div>`;
+ });
+ es.addEventListener('end',e=>{
+  const d=JSON.parse(e.data);es.close();
+  app.innerHTML=`<h1>Final results</h1><div class="card">${d.board.map((p,i)=>`<div class="row"><span>${i+1}. ${esc(p.name)}</span><b>${p.score}</b></div>`).join('')}</div>`;
+ });
+}
+joinScreen();
+</script></body></html>
