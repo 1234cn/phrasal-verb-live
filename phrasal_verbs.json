@@ -1,0 +1,3170 @@
+[
+ {
+  "verb": "bear on",
+  "separable": false,
+  "meaning": "have to do with",
+  "example": "This information may bear on this case."
+ },
+ {
+  "verb": "bear up",
+  "separable": false,
+  "meaning": "withstand",
+  "example": "I didn't think he would bear up so well in that situation."
+ },
+ {
+  "verb": "bear up under",
+  "separable": false,
+  "meaning": "withstand",
+  "example": "How did he bear up under such extreme pressure."
+ },
+ {
+  "verb": "bear with",
+  "separable": false,
+  "meaning": "be patient",
+  "example": "Please bear with me while I fill out the paperwork."
+ },
+ {
+  "verb": "blow in",
+  "separable": false,
+  "meaning": "visit unexpectedly (inf.)",
+  "example": "My cousin blew in unexpectedly with his entire family."
+ },
+ {
+  "verb": "blow over",
+  "separable": false,
+  "meaning": "pass without creating a problem",
+  "example": "All this negative publicity will blow over in a couple of weeks."
+ },
+ {
+  "verb": "blow up",
+  "separable": true,
+  "meaning": "make explode;destroy using explosives",
+  "example": "The terrorists blew the bridge up."
+ },
+ {
+  "verb": "blow up",
+  "separable": false,
+  "meaning": "explode",
+  "example": "The bomb blew up before they could defuse it."
+ },
+ {
+  "verb": "blow up",
+  "separable": false,
+  "meaning": "suddenly become very angry",
+  "example": "When Joan heard the news, she blew up and rushed out of the room."
+ },
+ {
+  "verb": "break down",
+  "separable": true,
+  "meaning": "analyze in detail",
+  "example": "We need to break this problem down in order to solve."
+ },
+ {
+  "verb": "break down",
+  "separable": false,
+  "meaning": "stop working properly",
+  "example": "The truck broke down in the desert."
+ },
+ {
+  "verb": "break down",
+  "separable": false,
+  "meaning": "become mentally ill",
+  "example": "She broke down after her husband died."
+ },
+ {
+  "verb": "break in",
+  "separable": true,
+  "meaning": "wear or use something new until it is comfortable",
+  "example": "I need to break these shoes in before I go hiking."
+ },
+ {
+  "verb": "break in",
+  "separable": false,
+  "meaning": "interrupt",
+  "example": "While we were discussing the situation, Terri broke in to give her opinion."
+ },
+ {
+  "verb": "act up",
+  "separable": false,
+  "meaning": "behave or function improperly",
+  "example": "I think I need to take my car to the mechanic because it's acting up again."
+ },
+ {
+  "verb": "add up",
+  "separable": true,
+  "meaning": "calculate a sum",
+  "example": "I added up the receipts and it totaled $135.46."
+ },
+ {
+  "verb": "add up to",
+  "separable": false,
+  "meaning": "equal an amount",
+  "example": "The total expenses added up to $325.00."
+ },
+ {
+  "verb": "add up",
+  "separable": false,
+  "meaning": "make sense",
+  "example": "Her story doesn't add up. I think she is lying."
+ },
+ {
+  "verb": "ask out",
+  "separable": true,
+  "meaning": "invite on a date",
+  "example": "I can't believe that Joe finally asked me out on a date!"
+ },
+ {
+  "verb": "ask over",
+  "separable": true,
+  "meaning": "invite to one's home",
+  "example": "Why don't we ask the Johnsons over for dinner?"
+ },
+ {
+  "verb": "back down",
+  "separable": false,
+  "meaning": "stop defending your opinion in a debate",
+  "example": "Jane never backs down. She always wins arguments."
+ },
+ {
+  "verb": "back out",
+  "separable": false,
+  "meaning": "not keep (a promise, agreement,deal)",
+  "example": "Sam backed out at the last second."
+ },
+ {
+  "verb": "back out of",
+  "separable": false,
+  "meaning": "not keep (a promise, agreement, deal)",
+  "example": "Sam backed out of the agreement at the last second."
+ },
+ {
+  "verb": "back up",
+  "separable": true,
+  "meaning": "give support",
+  "example": "You need examples to back up your opinion."
+ },
+ {
+  "verb": "back up",
+  "separable": false,
+  "meaning": "move backwards, reverse",
+  "example": "Could you back up a little so I can open this drawer."
+ },
+ {
+  "verb": "bawl out",
+  "separable": true,
+  "meaning": "criticize, reprimand (inf.)",
+  "example": "She bawled him out for arriving late."
+ },
+ {
+  "verb": "bear down on",
+  "separable": false,
+  "meaning": "bite",
+  "example": "The soldier had to bear down on the leather strap while the doctor removed a bullet from the soldier's arm."
+ },
+ {
+  "verb": "bear down on",
+  "separable": false,
+  "meaning": "take strong measures against",
+  "example": "The U.S.A. is bearing down on drug traffickers."
+ },
+ {
+  "verb": "break in",
+  "separable": false,
+  "meaning": "enter a place unlawfully",
+  "example": "The burglar broke in between midnight and 3 AM."
+ },
+ {
+  "verb": "break in on",
+  "separable": false,
+  "meaning": "interrupt (a conversation)",
+  "example": "Jane broke in on the conversation and told us to get back to work."
+ },
+ {
+  "verb": "break into",
+  "separable": false,
+  "meaning": "enter a house unlawfully",
+  "example": "The burglar broke into the house between midnight and 3 AM."
+ },
+ {
+  "verb": "break into",
+  "separable": false,
+  "meaning": "interrupt (a conversation)",
+  "example": "Jane broke into the conversation and told us what she knew."
+ },
+ {
+  "verb": "break off",
+  "separable": true,
+  "meaning": "end something",
+  "example": "Sally broke her engagement to John off."
+ },
+ {
+  "verb": "break out",
+  "separable": false,
+  "meaning": "appear violently",
+  "example": "Violent protests broke out in response to the military coup."
+ },
+ {
+  "verb": "break out",
+  "separable": false,
+  "meaning": "use something extravagant for celebration",
+  "example": "He broke out the champagne to celebrate his promotion."
+ },
+ {
+  "verb": "break out of",
+  "separable": false,
+  "meaning": "escape",
+  "example": "The murderer broke out of the prison."
+ },
+ {
+  "verb": "break up",
+  "separable": true,
+  "meaning": "break into pieces",
+  "example": "I broke the cracker up into pieces and put it in the soup."
+ },
+ {
+  "verb": "break up",
+  "separable": true,
+  "meaning": "disperse (a crowd), stop (a fight)",
+  "example": "The police broke the demonstration up before it got out of control."
+ },
+ {
+  "verb": "break up",
+  "separable": false,
+  "meaning": "end a relationship",
+  "example": "Sam and Diane broke up again. What a rocky relationship."
+ },
+ {
+  "verb": "bring about",
+  "separable": true,
+  "meaning": "cause to happen",
+  "example": "Democracy brought about great change in the lives of the people."
+ },
+ {
+  "verb": "bring along",
+  "separable": true,
+  "meaning": "bring with",
+  "example": "When we go to the forest, bring your wildlife guide along."
+ },
+ {
+  "verb": "bring around",
+  "separable": true,
+  "meaning": "change someone's mind, convince someone",
+  "example": "She doesn't want to go, but we'll eventually bring her around."
+ },
+ {
+  "verb": "bring away",
+  "separable": true,
+  "meaning": "learn or gain (from an experience)",
+  "example": "My trip across the Sahara was difficult, but I brought a new appreciation for life away from the experience."
+ },
+ {
+  "verb": "bring off",
+  "separable": true,
+  "meaning": "succeed at something difficult or unexpected",
+  "example": "You robbed the bank! I can't believe you brought that off."
+ },
+ {
+  "verb": "bring on",
+  "separable": true,
+  "meaning": "cause something",
+  "example": "I can't believe she got so angry. What brought that on?"
+ },
+ {
+  "verb": "bring out",
+  "separable": true,
+  "meaning": "highlight, stress",
+  "example": "Your new shirt brings out the color of your eyes."
+ },
+ {
+  "verb": "bring over",
+  "separable": true,
+  "meaning": "bring to someone's house",
+  "example": "When you visit me, why don't you bring over your son."
+ },
+ {
+  "verb": "bring to",
+  "separable": true,
+  "meaning": "revive consciousness",
+  "example": "We used smelling salts to bring her to after she fainted."
+ },
+ {
+  "verb": "bring up",
+  "separable": true,
+  "meaning": "mention",
+  "example": "I didn't want to bring up the fact that she was unemployed."
+ },
+ {
+  "verb": "bring up",
+  "separable": true,
+  "meaning": "raise ( a child)",
+  "example": "Sam was brought up in South Carolina."
+ },
+ {
+  "verb": "brush off",
+  "separable": true,
+  "meaning": "ignore something or someone (inf.)",
+  "example": "Mary brushed her ex-boyfriend off at the party."
+ },
+ {
+  "verb": "burn down",
+  "separable": true,
+  "meaning": "destroy by setting fire to",
+  "example": "The children burned the house down while playing with matches."
+ },
+ {
+  "verb": "burn down",
+  "separable": false,
+  "meaning": "burn until completely gone (building)",
+  "example": "Two buildings burnt down in the fire."
+ },
+ {
+  "verb": "burn up",
+  "separable": false,
+  "meaning": "be hot",
+  "example": "I am burning up in here - open the window."
+ },
+ {
+  "verb": "burn up",
+  "separable": false,
+  "meaning": "consume by fire",
+  "example": "The papers were burned up in the fire."
+ },
+ {
+  "verb": "burn up",
+  "separable": true,
+  "meaning": "destroy by fire",
+  "example": "He burnt up the files."
+ },
+ {
+  "verb": "buy out",
+  "separable": true,
+  "meaning": "buy the shares of a company or the shares the other person owns of a business",
+  "example": "Pacific Inc. was bought out by a company from Oregon."
+ },
+ {
+  "verb": "buy up",
+  "separable": true,
+  "meaning": "purchase the entire supply of something",
+  "example": "We bought up all the beer in the store."
+ },
+ {
+  "verb": "carry out",
+  "separable": true,
+  "meaning": "complete and/or accomplish something",
+  "example": "The secret agent carried out his orders exactly as planned."
+ },
+ {
+  "verb": "carry over",
+  "separable": true,
+  "meaning": "continue on a subsequent day, page, etc.",
+  "example": "The meeting carried over into lunch time."
+ },
+ {
+  "verb": "catch on",
+  "separable": false,
+  "meaning": "slowly start to understand (inf.)",
+  "example": "He caught on after a few minutes."
+ },
+ {
+  "verb": "catch up",
+  "separable": false,
+  "meaning": "make up for lost time",
+  "example": "I will never catch up. I am too behind in my work."
+ },
+ {
+  "verb": "catch up with",
+  "separable": false,
+  "meaning": "speed up to be at the same place as a person or thing in front of you",
+  "example": "I had to run to catch up with the others."
+ },
+ {
+  "verb": "catch up on",
+  "separable": false,
+  "meaning": "become up-to-date",
+  "example": "I need to catch up on world events. I haven't seen the news in ages."
+ },
+ {
+  "verb": "check back",
+  "separable": false,
+  "meaning": "return to see if everything is OK",
+  "example": "We will check back tomorrow to make sure the project is finished."
+ },
+ {
+  "verb": "check by",
+  "separable": false,
+  "meaning": "go to a place to see if everything is OK",
+  "example": "We need to check by the office to see if the documents are ready."
+ },
+ {
+  "verb": "check for",
+  "separable": false,
+  "meaning": "try to find",
+  "example": "They checked for termites before they bought the house."
+ },
+ {
+  "verb": "check in",
+  "separable": false,
+  "meaning": "enter a hospital, hotel etc.",
+  "example": "They need to check in before noon."
+ },
+ {
+  "verb": "check into",
+  "separable": false,
+  "meaning": "enter a hospital, hotel etc.",
+  "example": "They checked into the hotel at 11:00 AM."
+ },
+ {
+  "verb": "check into",
+  "separable": false,
+  "meaning": "investigate, look for (often through a service)",
+  "example": "We are checking into discount flights to London."
+ },
+ {
+  "verb": "check off",
+  "separable": true,
+  "meaning": "make a mark next to (an item on a list)",
+  "example": "Check each name off the list."
+ },
+ {
+  "verb": "check on",
+  "separable": false,
+  "meaning": "make sure something is OK",
+  "example": "Let's check on the baby again before we go to sleep."
+ },
+ {
+  "verb": "call for",
+  "separable": false,
+  "meaning": "require (as in a recipe)",
+  "example": "This recipe calls for milk, not water."
+ },
+ {
+  "verb": "call off",
+  "separable": true,
+  "meaning": "cancel something",
+  "example": "They called the picnic off because of the rain."
+ },
+ {
+  "verb": "call off",
+  "separable": true,
+  "meaning": "order to stop (an invasion, guard dogs)",
+  "example": "He called off the dogs when he saw it was his neighbor."
+ },
+ {
+  "verb": "call on",
+  "separable": false,
+  "meaning": "visit",
+  "example": "Mark called on Naomi while he was in town."
+ },
+ {
+  "verb": "call on",
+  "separable": false,
+  "meaning": "invite someone to speak in a meeting or a classroom",
+  "example": "Professor Tanzer called on Tim to answer the question."
+ },
+ {
+  "verb": "call up",
+  "separable": true,
+  "meaning": "telephone",
+  "example": "I called Sam up to see if he wanted to go to the movies."
+ },
+ {
+  "verb": "calm down",
+  "separable": true,
+  "meaning": "make someone relax",
+  "example": "You can calm the baby down by rocking her gently."
+ },
+ {
+  "verb": "care for",
+  "separable": false,
+  "meaning": "nurse someone or something",
+  "example": "He cared for the bird until its wing healed."
+ },
+ {
+  "verb": "care for",
+  "separable": false,
+  "meaning": "like someone or something",
+  "example": "I don't care for sour cream on my potato."
+ },
+ {
+  "verb": "carry on",
+  "separable": false,
+  "meaning": "continue (a conversation, a game)",
+  "example": "Please, carry on. I didn't mean to interrupt you."
+ },
+ {
+  "verb": "carry on about",
+  "separable": false,
+  "meaning": "continue in an annoying way",
+  "example": "He kept carrying on about how much money he makes."
+ },
+ {
+  "verb": "carry on with",
+  "separable": false,
+  "meaning": "continue",
+  "example": "I want you to carry on with the project while I am out of town."
+ },
+ {
+  "verb": "check out",
+  "separable": true,
+  "meaning": "investigate, take a look at",
+  "example": "He checked out the new restaurant down the street."
+ },
+ {
+  "verb": "check out",
+  "separable": false,
+  "meaning": "leave a hotel, hospital",
+  "example": "It's already eleven. We need to check out."
+ },
+ {
+  "verb": "check out of",
+  "separable": false,
+  "meaning": "leave a hotel, hospital",
+  "example": "We checked out of the hotel before ten."
+ },
+ {
+  "verb": "check over",
+  "separable": true,
+  "meaning": "closely examine the condition of something",
+  "example": "He checked over the old car to see if it was worth buying."
+ },
+ {
+  "verb": "check up on",
+  "separable": false,
+  "meaning": "investigate someone or something",
+  "example": "The police are checking up on the bomb threats."
+ },
+ {
+  "verb": "check through",
+  "separable": true,
+  "meaning": "send luggage through (to a destination)",
+  "example": "Your luggage will be checked through to Paris."
+ },
+ {
+  "verb": "check with",
+  "separable": false,
+  "meaning": "ask a person for confirmation",
+  "example": "He needs to check with his parents before he goes."
+ },
+ {
+  "verb": "cheer up",
+  "separable": true,
+  "meaning": "make someone feel cheerful",
+  "example": "The party really cheered me up."
+ },
+ {
+  "verb": "cheer up",
+  "separable": false,
+  "meaning": "become cheerful",
+  "example": "Cheer up. Everything will be all right."
+ },
+ {
+  "verb": "chew up",
+  "separable": true,
+  "meaning": "chew into small pieces",
+  "example": "The dog chewed up my shoe."
+ },
+ {
+  "verb": "chop down",
+  "separable": true,
+  "meaning": "fell/cut ( a tree)",
+  "example": "The lumberjack chopped the tree down."
+ },
+ {
+  "verb": "chop up",
+  "separable": true,
+  "meaning": "chop/cut into small bits",
+  "example": "He chopped the meat up into little pieces."
+ },
+ {
+  "verb": "clean up",
+  "separable": true,
+  "meaning": "tidy",
+  "example": "Susan cleaned the mess up before she left."
+ },
+ {
+  "verb": "clear out",
+  "separable": false,
+  "meaning": "leave ( inf.)",
+  "example": "Everybody clear out! We're closed."
+ },
+ {
+  "verb": "clear up",
+  "separable": true,
+  "meaning": "tidy",
+  "example": "Susan cleared up the mess before she left."
+ },
+ {
+  "verb": "close down",
+  "separable": true,
+  "meaning": "close a place permanently",
+  "example": "The corner market closed down because they didn't have many customers."
+ },
+ {
+  "verb": "close down",
+  "separable": false,
+  "meaning": "close permanently",
+  "example": "The bar was closed down because they served alcohol to minors."
+ },
+ {
+  "verb": "close in on",
+  "separable": false,
+  "meaning": "approach and threaten",
+  "example": "The rebels were closing in on the capital, so the government called in the army."
+ },
+ {
+  "verb": "close up",
+  "separable": true,
+  "meaning": "close temporarily",
+  "example": "They are closing the ski resort up for the summer."
+ },
+ {
+  "verb": "come about",
+  "separable": false,
+  "meaning": "occur / happen",
+  "example": "How did you idea for the book come about."
+ },
+ {
+  "verb": "come across",
+  "separable": false,
+  "meaning": "discover by accident",
+  "example": "They came across some lost Mayan ruins in the jungle."
+ },
+ {
+  "verb": "come across",
+  "separable": false,
+  "meaning": "initially seem or have the appearance",
+  "example": "He comes across as rather rude, but he isn't."
+ },
+ {
+  "verb": "come along",
+  "separable": false,
+  "meaning": "accompany someone",
+  "example": "If you want, you can come along."
+ },
+ {
+  "verb": "come along with",
+  "separable": false,
+  "meaning": "accompany",
+  "example": "Sam came along with us to the beach."
+ },
+ {
+  "verb": "come along",
+  "separable": false,
+  "meaning": "progress",
+  "example": "How's the research paper coming along."
+ },
+ {
+  "verb": "come along with",
+  "separable": false,
+  "meaning": "progress",
+  "example": "How are you coming along with the research paper."
+ },
+ {
+  "verb": "come away",
+  "separable": false,
+  "meaning": "leave a place with a particular feeling or impression",
+  "example": "I came away from the meeting feeling like the presentation was a success."
+ },
+ {
+  "verb": "come back",
+  "separable": false,
+  "meaning": "return",
+  "example": "What time are you coming back?"
+ },
+ {
+  "verb": "come by",
+  "separable": false,
+  "meaning": "get, receive",
+  "example": "How did you come by that new Mercedes?"
+ },
+ {
+  "verb": "come by",
+  "separable": false,
+  "meaning": "visit a person at their house",
+  "example": "I'll come by later this afternoon."
+ },
+ {
+  "verb": "come down with",
+  "separable": false,
+  "meaning": "become sick with",
+  "example": "He came down with the flu."
+ },
+ {
+  "verb": "come into",
+  "separable": false,
+  "meaning": "inherit",
+  "example": "He came into a large sum of money when his aunt died."
+ },
+ {
+  "verb": "come off",
+  "separable": false,
+  "meaning": "fall off, break off",
+  "example": "The handle came off the suitcase when I picked it up."
+ },
+ {
+  "verb": "come out",
+  "separable": false,
+  "meaning": "appear",
+  "example": "I didn't see the car at first. It came out of nowhere."
+ },
+ {
+  "verb": "come out",
+  "separable": false,
+  "meaning": "turn out, end up",
+  "example": "The pictures came out great."
+ },
+ {
+  "verb": "come out with",
+  "separable": false,
+  "meaning": "produce and distribute a product",
+  "example": "Microsoft is coming out with a new video game system next month."
+ },
+ {
+  "verb": "come over",
+  "separable": false,
+  "meaning": "visit someone at their house",
+  "example": "Why don't you come over after work for dinner."
+ },
+ {
+  "verb": "come to",
+  "separable": false,
+  "meaning": "regain consciousness",
+  "example": "Don't worry! She faints all the time. She always comes to after a few minutes."
+ },
+ {
+  "verb": "come through",
+  "separable": false,
+  "meaning": "do what is needed or expected",
+  "example": "Terry really came through for us in the end."
+ },
+ {
+  "verb": "come up to",
+  "separable": false,
+  "meaning": "approach; to equal",
+  "example": "The job offer didn't come up to her expectations."
+ },
+ {
+  "verb": "come up with",
+  "separable": false,
+  "meaning": "produce or create (an idea, a plan)",
+  "example": "She came up with a great proposal for the new advertising campaign."
+ },
+ {
+  "verb": "come with",
+  "separable": false,
+  "meaning": "include (an accessory)",
+  "example": "The computer system doesn't come with a printer."
+ },
+ {
+  "verb": "count in",
+  "separable": true,
+  "meaning": "include",
+  "example": "Did you count expenses in?"
+ },
+ {
+  "verb": "count on",
+  "separable": false,
+  "meaning": "depend/rely on",
+  "example": "You can really count on Sarah."
+ },
+ {
+  "verb": "count out",
+  "separable": true,
+  "meaning": "exclude",
+  "example": "You can count James out. He hates playing poker."
+ },
+ {
+  "verb": "count up",
+  "separable": true,
+  "meaning": "add",
+  "example": "Count the change up and see how much we have."
+ },
+ {
+  "verb": "cross out",
+  "separable": true,
+  "meaning": "draw a line through something, eliminate",
+  "example": "Why did you cross my name out on the list?"
+ },
+ {
+  "verb": "cut down",
+  "separable": false,
+  "meaning": "decrease the amount of",
+  "example": "You eat too much fat. You need to cut down."
+ },
+ {
+  "verb": "cut down on",
+  "separable": false,
+  "meaning": "decrease the amount of",
+  "example": "You need to cut down on your fat intake."
+ },
+ {
+  "verb": "cut in",
+  "separable": false,
+  "meaning": "interrupt",
+  "example": "She suddenly cut in and delivered the news"
+ },
+ {
+  "verb": "cut in on",
+  "separable": false,
+  "meaning": "interrupt",
+  "example": "She cut in on the conversation and delivered the news."
+ },
+ {
+  "verb": "cut off",
+  "separable": true,
+  "meaning": "interrupt someone while they were speaking",
+  "example": "She cut him off before he said something he would regret later."
+ },
+ {
+  "verb": "cut off",
+  "separable": true,
+  "meaning": "sever ( with a knife)",
+  "example": "His finger was accidentally cut off in an industrial accident."
+ },
+ {
+  "verb": "cut out",
+  "separable": true,
+  "meaning": "remove",
+  "example": "He cut the bone out of the steak."
+ },
+ {
+  "verb": "cut out",
+  "separable": true,
+  "meaning": "stop an action",
+  "example": "Cut it out! You're bothering me."
+ },
+ {
+  "verb": "cut up",
+  "separable": true,
+  "meaning": "cut into small pieces",
+  "example": "He cut the beef up and put the pieces in the soup."
+ },
+ {
+  "verb": "die away",
+  "separable": false,
+  "meaning": "diminish in intensity",
+  "example": "The applause died away after 5 minutes."
+ },
+ {
+  "verb": "die down",
+  "separable": false,
+  "meaning": "diminish in intensity",
+  "example": "The controversy about the president's affair finally died down."
+ },
+ {
+  "verb": "die off/out",
+  "separable": false,
+  "meaning": "become extinct",
+  "example": "Whales are in danger of dying off."
+ },
+ {
+  "verb": "disagree with",
+  "separable": false,
+  "meaning": "cause to feel sick due to food or drink",
+  "example": "Spicy food disagrees with me."
+ },
+ {
+  "verb": "do away with",
+  "separable": false,
+  "meaning": "abolish",
+  "example": "Some Americans want to do away with the death penalty."
+ },
+ {
+  "verb": "do over",
+  "separable": true,
+  "meaning": "repeat",
+  "example": "You made many mistakes, so I want you to do the report over."
+ },
+ {
+  "verb": "do without",
+  "separable": false,
+  "meaning": "manage without something one wants or needs",
+  "example": "I couldn't do without a car in California."
+ },
+ {
+  "verb": "draw up",
+  "separable": true,
+  "meaning": "create ( a contract)",
+  "example": "Let's draw an agreement up before we go any further with this project."
+ },
+ {
+  "verb": "dress down",
+  "separable": true,
+  "meaning": "reprimand severely",
+  "example": "The mother dressed her son down for skipping school."
+ },
+ {
+  "verb": "dress down",
+  "separable": false,
+  "meaning": "dress casually",
+  "example": "I am dressing down because we're going to a barbecue by the beach."
+ },
+ {
+  "verb": "dress up",
+  "separable": true,
+  "meaning": "decorate",
+  "example": "You could dress this house up with some bright colors"
+ },
+ {
+  "verb": "dress up",
+  "separable": false,
+  "meaning": "wear elegant clothes",
+  "example": "She always dresses up at work."
+ },
+ {
+  "verb": "drive back",
+  "separable": true,
+  "meaning": "repulse",
+  "example": "The invaders were driven back by the army."
+ },
+ {
+  "verb": "drop in",
+  "separable": false,
+  "meaning": "visit someone unexpectedly",
+  "example": "Meg dropped in yesterday after dinner."
+ },
+ {
+  "verb": "drop in on",
+  "separable": false,
+  "meaning": "visit someone unexpectedly",
+  "example": "Let's drop in on Julie since we're driving by her house."
+ },
+ {
+  "verb": "drop out",
+  "separable": false,
+  "meaning": "quit an organized activity",
+  "example": "Yuri isn't on the team any more. He dropped out."
+ },
+ {
+  "verb": "drop out of",
+  "separable": false,
+  "meaning": "quit an organized activity (school)",
+  "example": "It's difficult to get a good job if you drop out of high school."
+ },
+ {
+  "verb": "drop over",
+  "separable": false,
+  "meaning": "visit someone casually",
+  "example": "Drop over any time you feel like talking."
+ },
+ {
+  "verb": "eat away",
+  "separable": false,
+  "meaning": "gradually destroy, erode",
+  "example": "The heavy rains ate away at the sandstone cliffs."
+ },
+ {
+  "verb": "eat up",
+  "separable": true,
+  "meaning": "devour",
+  "example": "Ken ate the cookies up."
+ },
+ {
+  "verb": "eat in",
+  "separable": false,
+  "meaning": "eat inside the home",
+  "example": "We usually eat in instead of going out for dinner."
+ },
+ {
+  "verb": "eat out",
+  "separable": false,
+  "meaning": "eat outside the home",
+  "example": "They eat out once a week."
+ },
+ {
+  "verb": "face up to",
+  "separable": false,
+  "meaning": "acknowledge something difficult or embarrassing",
+  "example": "I'll never be able to face up to my colleagues after getting so drunk last night at the work party."
+ },
+ {
+  "verb": "fall back on",
+  "separable": false,
+  "meaning": "be able to use in case of emergency",
+  "example": "Yuki can fall back on her degree in biology if she doesn't succeed in her acting career."
+ },
+ {
+  "verb": "fall behind",
+  "separable": false,
+  "meaning": "go slower than scheduled, lag",
+  "example": "Hurry up or you will fall behind!"
+ },
+ {
+  "verb": "fall behind in",
+  "separable": false,
+  "meaning": "go slower than scheduled, lag",
+  "example": "Cheryl has missed several days of school and now she is falling behind in her homework."
+ },
+ {
+  "verb": "fall off",
+  "separable": false,
+  "meaning": "decrease",
+  "example": "Interest in the project fell off when they realized it wouldn't be profitable."
+ },
+ {
+  "verb": "fall out with",
+  "separable": false,
+  "meaning": "have an argument with",
+  "example": "I had a falling out with my sister last month and we haven't talked to each other since."
+ },
+ {
+  "verb": "fall through",
+  "separable": false,
+  "meaning": "fail to happen",
+  "example": "Unfortunately, my trip to Indonesia fell through because I couldn't save enough money."
+ },
+ {
+  "verb": "feel up to",
+  "separable": false,
+  "meaning": "have the energy to do something",
+  "example": "I don't feel up to going out tonight because I had a long day at work."
+ },
+ {
+  "verb": "figure on",
+  "separable": false,
+  "meaning": "expect",
+  "example": "Where do you figure on living when you move to the the U.S.A.?"
+ },
+ {
+  "verb": "figure out",
+  "separable": true,
+  "meaning": "solve something, understand",
+  "example": "I finally figured the joke out. Now I understand why everybody was laughing."
+ },
+ {
+  "verb": "figure up",
+  "separable": true,
+  "meaning": "calculate",
+  "example": "I need to figure my expenses up before I give you an estimate."
+ },
+ {
+  "verb": "fill in",
+  "separable": true,
+  "meaning": "complete",
+  "example": "Don't forget to fill in all the blanks on the application."
+ },
+ {
+  "verb": "fill in",
+  "separable": false,
+  "meaning": "substitute",
+  "example": "Who is going to fill in while you're gone?"
+ },
+ {
+  "verb": "fill in for",
+  "separable": false,
+  "meaning": "substitute for",
+  "example": "Miguel filled in for me at the meeting yesterday because I was sick."
+ },
+ {
+  "verb": "fill out",
+  "separable": true,
+  "meaning": "complete (an application)",
+  "example": "I filled out an application to rent the apartment last week."
+ },
+ {
+  "verb": "fill up",
+  "separable": true,
+  "meaning": "fill to the top",
+  "example": "Fill the car up with unleaded gas, please."
+ },
+ {
+  "verb": "find out",
+  "separable": false,
+  "meaning": "discover",
+  "example": "You will never find out all my secrets!"
+ },
+ {
+  "verb": "fix up",
+  "separable": true,
+  "meaning": "repair, renovate, remodel",
+  "example": "My neighbors are fixing their house up."
+ },
+ {
+  "verb": "get ahead of",
+  "separable": false,
+  "meaning": "surpass",
+  "example": "You need to work overtime in order to get ahead of schedule."
+ },
+ {
+  "verb": "get along",
+  "separable": false,
+  "meaning": "have a good relationship",
+  "example": "Do you and your sister get along?"
+ },
+ {
+  "verb": "get along with",
+  "separable": false,
+  "meaning": "have a good relationship",
+  "example": "Giovanna doesn't get along with her two brothers."
+ },
+ {
+  "verb": "get around",
+  "separable": false,
+  "meaning": "avoid someone or something",
+  "example": "Some people get around paying taxes by hiring a good accountant."
+ },
+ {
+  "verb": "get around",
+  "separable": false,
+  "meaning": "go many places",
+  "example": "It's easy to get around town with public transportation."
+ },
+ {
+  "verb": "get away",
+  "separable": false,
+  "meaning": "escape",
+  "example": "The bank robbers got away."
+ },
+ {
+  "verb": "get away with",
+  "separable": false,
+  "meaning": "do something against the rules or illegal and not get caught or punished",
+  "example": "My sister gets away with everything!"
+ },
+ {
+  "verb": "get by",
+  "separable": false,
+  "meaning": "survive without having the things you need or want",
+  "example": "I lost my job, so I am having a hard time getting by this year."
+ },
+ {
+  "verb": "get by on",
+  "separable": false,
+  "meaning": "survive with minimal resources",
+  "example": "It's nearly impossible to get by on making minimum wage."
+ },
+ {
+  "verb": "get by with",
+  "separable": false,
+  "meaning": "manage with",
+  "example": "You don't need a computer. You can get by with the typewriter."
+ },
+ {
+  "verb": "get down to",
+  "separable": false,
+  "meaning": "get serious about a topic",
+  "example": "Enough small talk. Let's get down to business."
+ },
+ {
+  "verb": "get in",
+  "separable": false,
+  "meaning": "enter ( a car, a small boat)",
+  "example": "Get in the front seat. You will have more leg room."
+ },
+ {
+  "verb": "get in",
+  "separable": false,
+  "meaning": "enter",
+  "example": "Get in. I will give you a ride to school"
+ },
+ {
+  "verb": "get off",
+  "separable": true,
+  "meaning": "send (a package)",
+  "example": "I finally got my sister's birthday present off yesterday."
+ },
+ {
+  "verb": "get across",
+  "separable": true,
+  "meaning": "cause to be understood",
+  "example": "It's difficult to get humor across in another language."
+ },
+ {
+  "verb": "get ahead",
+  "separable": false,
+  "meaning": "make progress",
+  "example": "I can't get ahead even though I work two jobs."
+ },
+ {
+  "verb": "get off",
+  "separable": true,
+  "meaning": "remove ( a spider from your shirt)",
+  "example": "Can you get this spider off my shirt?"
+ },
+ {
+  "verb": "get off",
+  "separable": false,
+  "meaning": "leave (a bus, plane, train, boat)",
+  "example": "We need to get off the bus at the next stop."
+ },
+ {
+  "verb": "get off",
+  "separable": false,
+  "meaning": "leave",
+  "example": "It's dangerous to sit on the roof. Get off!"
+ },
+ {
+  "verb": "get off",
+  "separable": false,
+  "meaning": "idiomatic phrase - How does he justify saying that?!",
+  "example": "Where does he get off saying that?!"
+ },
+ {
+  "verb": "get on",
+  "separable": true,
+  "meaning": "put on (clothes)",
+  "example": "You should get your jacket on because it's going to be cold."
+ },
+ {
+  "verb": "get on",
+  "separable": false,
+  "meaning": "enter (a bus, train), mount (a horse, a bike)",
+  "example": "The train is leaving. Quick, get on!"
+ },
+ {
+  "verb": "get on",
+  "separable": false,
+  "meaning": "enter (a bus, train), mount ( a horse, a bike)",
+  "example": "Get on my bike and I will give you a ride home."
+ },
+ {
+  "verb": "get on",
+  "separable": false,
+  "meaning": "have a good relationship",
+  "example": "Natasha doesn't get on with her co-workers."
+ },
+ {
+  "verb": "get on with",
+  "separable": false,
+  "meaning": "have a good relationship",
+  "example": "Do you get on with your neighbors?"
+ },
+ {
+  "verb": "get on with",
+  "separable": false,
+  "meaning": "continue an activity",
+  "example": "Now that the police have left, let's get on with the party!"
+ },
+ {
+  "verb": "get out of",
+  "separable": false,
+  "meaning": "exit (a small boat, car, an enclosed area)",
+  "example": "I fell into the water when I tried to get out of the canoe."
+ },
+ {
+  "verb": "get over",
+  "separable": false,
+  "meaning": "recover (a cold, a disease, an ex-boyfriend/ex-girlfriend)",
+  "example": "Jennifer still hasn't gotten over her breakup with Peter."
+ },
+ {
+  "verb": "get through",
+  "separable": false,
+  "meaning": "complete",
+  "example": "We will never get through all of these boxes by 9:00 PM."
+ },
+ {
+  "verb": "get through",
+  "separable": false,
+  "meaning": "penetrate",
+  "example": "We need a stronger drill to get through this wall."
+ },
+ {
+  "verb": "get through (with)",
+  "separable": false,
+  "meaning": "finish",
+  "example": "Have you gotten through with your homework yet?"
+ },
+ {
+  "verb": "get through to",
+  "separable": false,
+  "meaning": "make contact",
+  "example": "It's hard to get through to Janet because her telephone line is always busy."
+ },
+ {
+  "verb": "get up",
+  "separable": true,
+  "meaning": "cause someone to rise (from a sitting position or a lying position)",
+  "example": "Ahmed got Abdul up at 5:30 in the morning by turning the music up really loud."
+ },
+ {
+  "verb": "get up",
+  "separable": false,
+  "meaning": "rise (from sitting position or a bed)",
+  "example": "What time did you get up this morning?"
+ },
+ {
+  "verb": "give away",
+  "separable": true,
+  "meaning": "give something without asking for anything in exchange",
+  "example": "Why did Nancy give all of her furniture away?"
+ },
+ {
+  "verb": "give away",
+  "separable": true,
+  "meaning": "betray (a secret)",
+  "example": "We are having a surprise party for Susan next Saturday, so don't give our surprise away by acting suspicious."
+ },
+ {
+  "verb": "give back",
+  "separable": true,
+  "meaning": "return something you borrowed",
+  "example": "When are you going to give that book back to your teacher?"
+ },
+ {
+  "verb": "give in",
+  "separable": false,
+  "meaning": "stop trying",
+  "example": "Never give in! You can do it!"
+ },
+ {
+  "verb": "give off",
+  "separable": false,
+  "meaning": "release (a smell, light)",
+  "example": "That white flower gives off a beautiful smell."
+ },
+ {
+  "verb": "give out",
+  "separable": true,
+  "meaning": "distribute",
+  "example": "I earn extra money by giving out brochures on the street."
+ },
+ {
+  "verb": "give out",
+  "separable": false,
+  "meaning": "become very tired (inf.)",
+  "example": "I hope this car doesn't give out in the middle of the desert."
+ },
+ {
+  "verb": "give up",
+  "separable": true,
+  "meaning": "surrender something",
+  "example": "The police told the thief to give his gun up."
+ },
+ {
+  "verb": "give up",
+  "separable": false,
+  "meaning": "surrender",
+  "example": "Never give up learning English!"
+ },
+ {
+  "verb": "go away",
+  "separable": false,
+  "meaning": "leave",
+  "example": "I yelled at the dogs to make them go away."
+ },
+ {
+  "verb": "go back",
+  "separable": false,
+  "meaning": "return",
+  "example": "When are you going back to your house?"
+ },
+ {
+  "verb": "go by",
+  "separable": false,
+  "meaning": "go past, go close to, visit quickly",
+  "example": "We go by the coffee shop everyday."
+ },
+ {
+  "verb": "go back on",
+  "separable": false,
+  "meaning": "not keep (one's word, a promise)",
+  "example": "Don't trust him. He always goes back on his promises."
+ },
+ {
+  "verb": "go down",
+  "separable": false,
+  "meaning": "decrease",
+  "example": "The cost of flight tickets is going down."
+ },
+ {
+  "verb": "go for",
+  "separable": false,
+  "meaning": "try to achieve",
+  "example": "Our team is going for the gold medal in the Olympics."
+ },
+ {
+  "verb": "go for",
+  "separable": false,
+  "meaning": "idiomatic phrase - I am craving pepperoni pizza.",
+  "example": "I could go for pepperoni pizza."
+ },
+ {
+  "verb": "go in for",
+  "separable": false,
+  "meaning": "participate ( inf.)",
+  "example": "Are you going to go in for soccer this year at school?"
+ },
+ {
+  "verb": "go into",
+  "separable": false,
+  "meaning": "discuss in detail",
+  "example": "I really don't want to go into that now."
+ },
+ {
+  "verb": "go off",
+  "separable": false,
+  "meaning": "explode",
+  "example": "The bomb could go off at any moment."
+ },
+ {
+  "verb": "go off",
+  "separable": false,
+  "meaning": "begin, start (used with signals, alarms, warning sounds)",
+  "example": "The alarm clock went off at 6:00 AM."
+ },
+ {
+  "verb": "go off",
+  "separable": false,
+  "meaning": "stop (said of a machine)",
+  "example": "The DVD player goes off automatically if you are not using it."
+ },
+ {
+  "verb": "go off",
+  "separable": false,
+  "meaning": "become angry",
+  "example": "Maria went off last night after I told her about losing her bike."
+ },
+ {
+  "verb": "go on",
+  "separable": false,
+  "meaning": "continue",
+  "example": "Please, go on. Don't let me interrupt you."
+ },
+ {
+  "verb": "go on",
+  "separable": false,
+  "meaning": "happen",
+  "example": "This place is a mess! What went on here last night?"
+ },
+ {
+  "verb": "go on with",
+  "separable": false,
+  "meaning": "continue ( a plan, a conversation)",
+  "example": "I think we should go on with the meeting and stop wasting time."
+ },
+ {
+  "verb": "go out",
+  "separable": false,
+  "meaning": "stop burning ( a fire)",
+  "example": "The fire went out after three days."
+ },
+ {
+  "verb": "go out",
+  "separable": false,
+  "meaning": "take part in social activities (usually at night)",
+  "example": "They love to go out every Saturday night."
+ },
+ {
+  "verb": "go over",
+  "separable": false,
+  "meaning": "review",
+  "example": "Do you usually go over your notes before class?"
+ },
+ {
+  "verb": "go over",
+  "separable": false,
+  "meaning": "be well received, succeed",
+  "example": "That didn't go over well."
+ },
+ {
+  "verb": "go through",
+  "separable": false,
+  "meaning": "examine in detail, study carefully",
+  "example": "I need to have my lawyer go through this contract before I sign it."
+ },
+ {
+  "verb": "go through",
+  "separable": false,
+  "meaning": "endure; experience challenges, difficulties or traumas",
+  "example": "She has gone through so much in her life."
+ },
+ {
+  "verb": "go through with",
+  "separable": false,
+  "meaning": "continue or proceed despite difficulties or fears",
+  "example": "I have decided to go through with the operation."
+ },
+ {
+  "verb": "go with",
+  "separable": false,
+  "meaning": "match (clothing)",
+  "example": "That shirt doesn't go with those pants."
+ },
+ {
+  "verb": "go with",
+  "separable": false,
+  "meaning": "accompany a person",
+  "example": "I am going with Alejandro to the party."
+ },
+ {
+  "verb": "go with",
+  "separable": false,
+  "meaning": "have a boyfriend/girlfriend",
+  "example": "I am going with Yuri."
+ },
+ {
+  "verb": "go without",
+  "separable": false,
+  "meaning": "abstain from something you want or need",
+  "example": "A person can go without water for three days."
+ },
+ {
+  "verb": "go under",
+  "separable": false,
+  "meaning": "go out of business",
+  "example": "The restaurant went under after it lost its liquor license."
+ },
+ {
+  "verb": "grow up",
+  "separable": false,
+  "meaning": "mature",
+  "example": "Your brother needs to grow up and start thinking about his future."
+ },
+ {
+  "verb": "have over",
+  "separable": true,
+  "meaning": "invite guests to your home",
+  "example": "Why don't we have Mr. and Mrs. Jones over for dinner tonight."
+ },
+ {
+  "verb": "hear from",
+  "separable": false,
+  "meaning": "receive news from (a letter, an e-mail)",
+  "example": "Have you heard from Steve lately?"
+ },
+ {
+  "verb": "hear of",
+  "separable": false,
+  "meaning": "know about something or somebody",
+  "example": "Have you heard of chocolate covered ants?"
+ },
+ {
+  "verb": "hit on",
+  "separable": false,
+  "meaning": "find on accident",
+  "example": "I hit on the idea while watching the Simpsons show."
+ },
+ {
+  "verb": "hit on",
+  "separable": false,
+  "meaning": "flirt with",
+  "example": "Jay's friend Marc was trying to hit on my sister last night."
+ },
+ {
+  "verb": "hold back",
+  "separable": true,
+  "meaning": "restrain",
+  "example": "The police held the demonstrators back while the politicians entered the building."
+ },
+ {
+  "verb": "hold back",
+  "separable": false,
+  "meaning": "not allow to advance in school",
+  "example": "The teacher held Frank back a year, so he couldn't enter fifth grade."
+ },
+ {
+  "verb": "hold off",
+  "separable": true,
+  "meaning": "restrain",
+  "example": "Mr. Johnson held the dog off while we crossed the yard."
+ },
+ {
+  "verb": "hold off on",
+  "separable": false,
+  "meaning": "delay",
+  "example": "We should hold off on making dinner until your parents arrive."
+ },
+ {
+  "verb": "hold on",
+  "separable": false,
+  "meaning": "grasp tightly",
+  "example": "Hold on tight! The roller coaster is about to take off."
+ },
+ {
+  "verb": "hold on",
+  "separable": false,
+  "meaning": "tell someone to wait on the telephone",
+  "example": "Hold on a minute. I'll get Carol."
+ },
+ {
+  "verb": "hold on to",
+  "separable": false,
+  "meaning": "grasp tightly",
+  "example": "Make sure you hold on to the hand rail as you walk down the stairs."
+ },
+ {
+  "verb": "hold out",
+  "separable": false,
+  "meaning": "not give in, continue to resist",
+  "example": "Stop holding out and tell us where you found all of these old records."
+ },
+ {
+  "verb": "hold out against",
+  "separable": false,
+  "meaning": "not give in, resist",
+  "example": "They held out against enemy attack."
+ },
+ {
+  "verb": "hand back",
+  "separable": true,
+  "meaning": "return",
+  "example": "Is the teacher going to hand back our tests today?"
+ },
+ {
+  "verb": "hand down",
+  "separable": true,
+  "meaning": "pronounce formally",
+  "example": "The president is going to hand his decision down on health care tonight."
+ },
+ {
+  "verb": "hand down",
+  "separable": true,
+  "meaning": "give as an inheritance",
+  "example": "When my clothes got too small for me as a child, I handed them down to my sister."
+ },
+ {
+  "verb": "hand in",
+  "separable": true,
+  "meaning": "submit",
+  "example": "I have to hand in an offer by March 12."
+ },
+ {
+  "verb": "hand out",
+  "separable": true,
+  "meaning": "distribute",
+  "example": "We should hand the concert fliers out at school."
+ },
+ {
+  "verb": "hand over",
+  "separable": true,
+  "meaning": "relinquish control of",
+  "example": "Hand your car keys over. You're too drunk to drive."
+ },
+ {
+  "verb": "hang around",
+  "separable": false,
+  "meaning": "stay in a place for fun ( inf.)",
+  "example": "Maria and Salvador usually hang around the beach after school."
+ },
+ {
+  "verb": "hang around",
+  "separable": false,
+  "meaning": "stay in a place for fun",
+  "example": "Those guys just hang around all day."
+ },
+ {
+  "verb": "hang up",
+  "separable": true,
+  "meaning": "suspend (clothes on a hanger)",
+  "example": "You can hang your jacket up in the front closet."
+ },
+ {
+  "verb": "hang up",
+  "separable": false,
+  "meaning": "put down the telephone receiver",
+  "example": "Don't hang up. I'm going to change phones."
+ },
+ {
+  "verb": "hang out",
+  "separable": false,
+  "meaning": "stay in a place for fun (inf.)",
+  "example": "Let's go hang out at the mall tonight."
+ },
+ {
+  "verb": "hang out",
+  "separable": false,
+  "meaning": "stay in a place for fun",
+  "example": "What are you doing? - - I'm just hanging out."
+ },
+ {
+  "verb": "have on",
+  "separable": true,
+  "meaning": "wear",
+  "example": "Do you have your hiking boots on?"
+ },
+ {
+  "verb": "hold up",
+  "separable": true,
+  "meaning": "delay (a flight, traffic);",
+  "example": "The accident held traffic up for an hour."
+ },
+ {
+  "verb": "hold up",
+  "separable": true,
+  "meaning": "rob (a bank, a person) with a weapon climbing on to something",
+  "example": "Five men held the bank up yesterday."
+ },
+ {
+  "verb": "keep on",
+  "separable": false,
+  "meaning": "continue",
+  "example": "He kept on talking after everybody asked him to stop."
+ },
+ {
+  "verb": "keep out",
+  "separable": true,
+  "meaning": "prevent from entering",
+  "example": "Keep the dog out of the garden; he keeps digging up the flowers."
+ },
+ {
+  "verb": "keep over",
+  "separable": true,
+  "meaning": "cover something with, put something above",
+  "example": "I keep a tarp over my bicycle at night to prevent it from getting wet."
+ },
+ {
+  "verb": "keep to",
+  "separable": false,
+  "meaning": "continue, persist in (an activity)",
+  "example": "Everybody said she would never finish the puzzle, but she kept to it until it was done."
+ },
+ {
+  "verb": "keep up",
+  "separable": false,
+  "meaning": "stay on the required schedule",
+  "example": "You have to keep up if you want to work here."
+ },
+ {
+  "verb": "keep up",
+  "separable": true,
+  "meaning": "continue",
+  "example": "You are doing a great job! Keep it up."
+ },
+ {
+  "verb": "keep up with",
+  "separable": false,
+  "meaning": "stay on schedule with (a person, the workload, homework)",
+  "example": "I have so much reading that I can't keep up with the writing exercises."
+ },
+ {
+  "verb": "iron out",
+  "separable": true,
+  "meaning": "eliminate",
+  "example": "We need to have a meeting this week in order to iron out the distribution problems."
+ },
+ {
+  "verb": "jack up",
+  "separable": false,
+  "meaning": "to raise",
+  "example": "We need to jack up the car before we change the tire."
+ },
+ {
+  "verb": "joke around",
+  "separable": false,
+  "meaning": "to be humorous",
+  "example": "Mike is always joking around at work."
+ },
+ {
+  "verb": "jump in",
+  "separable": false,
+  "meaning": "enter a conversation",
+  "example": "Feel free to jump in at any moment while we are talking."
+ },
+ {
+  "verb": "jump to",
+  "separable": false,
+  "meaning": "make a quick, poorly thought out decision",
+  "example": "You shouldn't jump to conclusions."
+ },
+ {
+  "verb": "keep around",
+  "separable": true,
+  "meaning": "have handy, have accessible",
+  "example": "I always keep a dictionary around to translate new words."
+ },
+ {
+  "verb": "keep at",
+  "separable": false,
+  "meaning": "not give up (an activity), to persevere",
+  "example": "You should keep at your studies."
+ },
+ {
+  "verb": "keep away",
+  "separable": true,
+  "meaning": "prevent access to, hold back",
+  "example": "Keep the kids away from the cookies."
+ },
+ {
+  "verb": "keep back",
+  "separable": true,
+  "meaning": "maintain a safe distance, cause to maintain a safe distance",
+  "example": "Keep back! The burning building is about to collapse."
+ },
+ {
+  "verb": "keep down",
+  "separable": true,
+  "meaning": "not vomit, not throw up, keep in one's stomach",
+  "example": "If I ate that, I down know if I could keep it down."
+ },
+ {
+  "verb": "keep in",
+  "separable": true,
+  "meaning": "keep in a particular place, have something in a specific location",
+  "example": "When I am not using it, I keep my passport in this drawer."
+ },
+ {
+  "verb": "keep off",
+  "separable": true,
+  "meaning": "prevent from stepping or",
+  "example": "Keep the cat off the couch."
+ },
+ {
+  "verb": "lay away",
+  "separable": false,
+  "meaning": "save for the future",
+  "example": "Why don't you lay away your wedding outfit?"
+ },
+ {
+  "verb": "lay down",
+  "separable": false,
+  "meaning": "establish (laws, rules)",
+  "example": "Lori lays down the law in her class. English only!"
+ },
+ {
+  "verb": "lay in on",
+  "separable": false,
+  "meaning": "scold or criticize severely",
+  "example": "My mom really laid in on me when I got home at 4:00 in the morning last night."
+ },
+ {
+  "verb": "lay into",
+  "separable": false,
+  "meaning": "scold or criticize severely",
+  "example": "I saw Reto's mom lay into him when he came home late last night."
+ },
+ {
+  "verb": "lay off",
+  "separable": true,
+  "meaning": "suspend someone from a job (during a slow period)",
+  "example": "The company was losing money, so they had to lay off 100 workers."
+ },
+ {
+  "verb": "lay out",
+  "separable": true,
+  "meaning": "arrange",
+  "example": "Why don't we lay the pieces of the table out before we put it together."
+ },
+ {
+  "verb": "leave out",
+  "separable": true,
+  "meaning": "not include, omit",
+  "example": "Why did your parents leave you out of their vacation plans?"
+ },
+ {
+  "verb": "let down",
+  "separable": true,
+  "meaning": "disappoint",
+  "example": "I felt let down when I didn't receive a birthday card from my sister."
+ },
+ {
+  "verb": "let down",
+  "separable": true,
+  "meaning": "lengthen (pants in sewing)",
+  "example": "My uncle is a tailor, so he can let your pants down."
+ },
+ {
+  "verb": "let out",
+  "separable": true,
+  "meaning": "release",
+  "example": "I am happy my brother was let out of prison early."
+ },
+ {
+  "verb": "let out",
+  "separable": true,
+  "meaning": "make bigger (in sewing)",
+  "example": "I need to let out this skirt because I have gained weight."
+ },
+ {
+  "verb": "let up",
+  "separable": false,
+  "meaning": "weaken in intensity",
+  "example": "I told her NO a thousand times, but she won't let up."
+ },
+ {
+  "verb": "lie down",
+  "separable": false,
+  "meaning": "rest, recline",
+  "example": "I need to lie down before we go out tonight."
+ },
+ {
+  "verb": "lie down on",
+  "separable": false,
+  "meaning": "rest, recline ( on a couch, bed)",
+  "example": "I'm going to lie down on the sofa for a while."
+ },
+ {
+  "verb": "lie with",
+  "separable": false,
+  "meaning": "be decided by",
+  "example": "Whether or not you can go to the party lies with your father."
+ },
+ {
+  "verb": "light up",
+  "separable": true,
+  "meaning": "illuminate",
+  "example": "Let's get some candles to light this room up."
+ },
+ {
+  "verb": "light up",
+  "separable": false,
+  "meaning": "to smoke",
+  "example": "Do you have to light up another cigarette? I thought you were trying to cut down."
+ },
+ {
+  "verb": "live down",
+  "separable": true,
+  "meaning": "live in a way that a shameful or embarrassing event is forgotten",
+  "example": "Jose will never live down singing that song at the karaoke bar."
+ },
+ {
+  "verb": "live on",
+  "separable": false,
+  "meaning": "survive from",
+  "example": "I could live on bread and cheese."
+ },
+ {
+  "verb": "live up to",
+  "separable": false,
+  "meaning": "keep a standard",
+  "example": "It would be hard to live up to her parent's expectations. They are so demanding."
+ },
+ {
+  "verb": "look after",
+  "separable": false,
+  "meaning": "take care of (a child, a house, a pet)",
+  "example": "When my sister goes on vacation, I look after her dog."
+ },
+ {
+  "verb": "look back on",
+  "separable": false,
+  "meaning": "to remember nostalgically",
+  "example": "When I look back on my childhood, I often feel angry."
+ },
+ {
+  "verb": "look down on",
+  "separable": false,
+  "meaning": "see as inferior",
+  "example": "She's so conceited. She looks down on everybody else."
+ },
+ {
+  "verb": "look for",
+  "separable": false,
+  "meaning": "to seek or search for",
+  "example": "I'm looking for my keys. Have you seen them?"
+ },
+ {
+  "verb": "look forward to",
+  "separable": false,
+  "meaning": "anticipate with pleasure",
+  "example": "I am looking forward to traveling to New York next year."
+ },
+ {
+  "verb": "look into",
+  "separable": false,
+  "meaning": "investigate",
+  "example": "The police are looking into the murder."
+ },
+ {
+  "verb": "look on",
+  "separable": false,
+  "meaning": "observe as a spectator",
+  "example": "Everybody just looked on as the two men fought."
+ },
+ {
+  "verb": "look out",
+  "separable": false,
+  "meaning": "be careful, pay attention, heed a certain danger",
+  "example": "Look out, there's a black widow spider on the wall."
+ },
+ {
+  "verb": "look over",
+  "separable": true,
+  "meaning": "examine, review",
+  "example": "When I'm camping, I look my shoes over before I put them on."
+ },
+ {
+  "verb": "look up",
+  "separable": true,
+  "meaning": "search for (in a dictionary)",
+  "example": "I takes time to look up new vocabulary words."
+ },
+ {
+  "verb": "look up",
+  "separable": true,
+  "meaning": "locate and visit",
+  "example": "If you ever travel to California, you should look me up."
+ },
+ {
+  "verb": "look up to",
+  "separable": false,
+  "meaning": "respect, admire someone",
+  "example": "He looks up to his father."
+ },
+ {
+  "verb": "make out",
+  "separable": true,
+  "meaning": "decipher",
+  "example": "I can't make out your handwriting. What does this say?"
+ },
+ {
+  "verb": "make out",
+  "separable": true,
+  "meaning": "write a check or other document",
+  "example": "Who should I make this check out to?"
+ },
+ {
+  "verb": "make out",
+  "separable": false,
+  "meaning": "succeed",
+  "example": "He really made out in the stock market last year."
+ },
+ {
+  "verb": "make out",
+  "separable": false,
+  "meaning": "progress",
+  "example": "How is your son making out in his new job?"
+ },
+ {
+  "verb": "make out",
+  "separable": false,
+  "meaning": "kiss passionately",
+  "example": "I saw Benno and Isabelle making out in the movie theater last night!"
+ },
+ {
+  "verb": "make out with",
+  "separable": false,
+  "meaning": "kiss someone passionately",
+  "example": "Did you make out with Sally?"
+ },
+ {
+  "verb": "make over",
+  "separable": true,
+  "meaning": "do again",
+  "example": "The teacher made me do my homework over."
+ },
+ {
+  "verb": "make up",
+  "separable": true,
+  "meaning": "invent ( a story)",
+  "example": "Don't believe anything she says. She always makes things up."
+ },
+ {
+  "verb": "make up",
+  "separable": true,
+  "meaning": "complete what was missed",
+  "example": "Fortunately, my professor let me make up the exam I missed yesterday."
+ },
+ {
+  "verb": "make up",
+  "separable": true,
+  "meaning": "put on cosmetics",
+  "example": "I takes me 10 minutes to make my face up."
+ },
+ {
+  "verb": "make up",
+  "separable": false,
+  "meaning": "reconcile",
+  "example": "You two have been friends for so long that I think you should make up."
+ },
+ {
+  "verb": "make up for",
+  "separable": false,
+  "meaning": "compensate for",
+  "example": "Allen made up for being late by getting me flowers."
+ },
+ {
+  "verb": "mix up",
+  "separable": true,
+  "meaning": "confuse",
+  "example": "I sometimes mix the verb tenses up."
+ },
+ {
+  "verb": "mix up",
+  "separable": true,
+  "meaning": "blend",
+  "example": "We need to mix up these different kinds of nuts before we put them in a bowl."
+ },
+ {
+  "verb": "mix up",
+  "separable": true,
+  "meaning": "make lively (a party)",
+  "example": "Let's mix up this party with a little disco music."
+ },
+ {
+  "verb": "nose around",
+  "separable": false,
+  "meaning": "sneak around",
+  "example": "I hate it when my mother noses around my room."
+ },
+ {
+  "verb": "occur to",
+  "separable": false,
+  "meaning": "pop into one's mind, come to one's mind",
+  "example": "It didn't occur to us that we had left the iron on."
+ },
+ {
+  "verb": "open up",
+  "separable": false,
+  "meaning": "share feelings",
+  "example": "I'm glad that John feels comfortable enough around me to open up."
+ },
+ {
+  "verb": "pan out",
+  "separable": false,
+  "meaning": "be successful, turn out well",
+  "example": "The trip to Vegas didn't pan out."
+ },
+ {
+  "verb": "pass away",
+  "separable": false,
+  "meaning": "die",
+  "example": "After battling cancer for several years, he finally passed away at the age of 87."
+ },
+ {
+  "verb": "pass off",
+  "separable": true,
+  "meaning": "try to convince someone that something is real",
+  "example": "He tried to pass the fake watch off as a real Rolex."
+ },
+ {
+  "verb": "pass on",
+  "separable": true,
+  "meaning": "transmit",
+  "example": "Please pass this message on to your co-workers."
+ },
+ {
+  "verb": "pass on",
+  "separable": false,
+  "meaning": "not accept (an invitation to eat or do something)",
+  "example": "Jennifer passed on the invitation to join us for dinner."
+ },
+ {
+  "verb": "pass on",
+  "separable": false,
+  "meaning": "die",
+  "example": "I am afraid Professor Johnson has passed on."
+ },
+ {
+  "verb": "pass out",
+  "separable": true,
+  "meaning": "distribute",
+  "example": "We need to pass out these flyers for the concert tomorrow."
+ },
+ {
+  "verb": "pass out",
+  "separable": false,
+  "meaning": "become unconscious",
+  "example": "He passed out because the room was too hot."
+ },
+ {
+  "verb": "pass up",
+  "separable": true,
+  "meaning": "not take advantage (of an opportunity)",
+  "example": "I can't believe she passed up the opportunity to study in Rome."
+ },
+ {
+  "verb": "pay back",
+  "separable": true,
+  "meaning": "repay",
+  "example": "If I loan you money, will you pay me back."
+ },
+ {
+  "verb": "name after",
+  "separable": true,
+  "meaning": "name a child using another family member's name",
+  "example": "I was named after my grandfather."
+ },
+ {
+  "verb": "nod off",
+  "separable": false,
+  "meaning": "fall asleep",
+  "example": "The movie was so boring that I nodded off before it was finished."
+ },
+ {
+  "verb": "pay off",
+  "separable": true,
+  "meaning": "complete payment on a debt",
+  "example": "It took me ten years to pay off my credit card debt."
+ },
+ {
+  "verb": "pay off",
+  "separable": true,
+  "meaning": "to bribe",
+  "example": "Don't try to pay the police officer off if you get pulled over for speeding."
+ },
+ {
+  "verb": "pick on",
+  "separable": false,
+  "meaning": "to tease, bully",
+  "example": "She keeps picking on me! Make her stop."
+ },
+ {
+  "verb": "pick out",
+  "separable": true,
+  "meaning": "choose",
+  "example": "Diane picked out a lovely dress for the dance."
+ },
+ {
+  "verb": "pick up",
+  "separable": true,
+  "meaning": "to lift an object with the hands",
+  "example": "Keep your back straight when you lift the TV up."
+ },
+ {
+  "verb": "pick up",
+  "separable": true,
+  "meaning": "come and get someone in a car",
+  "example": "What time are you going to pick me up."
+ },
+ {
+  "verb": "pick up",
+  "separable": true,
+  "meaning": "learn something without effort",
+  "example": "It's possible to pick up enough English in two weeks to get by on your trip to Los Angeles."
+ },
+ {
+  "verb": "pick up",
+  "separable": true,
+  "meaning": "try to initiate a relationship with someone (often in a bar)",
+  "example": "Some weird guy tried to pick Patricia up at the bar."
+ },
+ {
+  "verb": "pick up",
+  "separable": false,
+  "meaning": "grow, increase (inf.)",
+  "example": "Business is really picking up this quarter."
+ },
+ {
+  "verb": "play down",
+  "separable": true,
+  "meaning": "make less important (inf.)",
+  "example": "The President played down his affair with the intern."
+ },
+ {
+  "verb": "play up",
+  "separable": true,
+  "meaning": "highlight something (inf.)",
+  "example": "She played up her part in the new movie, but it was actually a very small role."
+ },
+ {
+  "verb": "play up to",
+  "separable": false,
+  "meaning": "flatter someone for your personal advantage",
+  "example": "She has been playing up to the boss because she wants a promotion."
+ },
+ {
+  "verb": "point out",
+  "separable": true,
+  "meaning": "indicate",
+  "example": "I'd like to point out that figures in column two might be outdated."
+ },
+ {
+  "verb": "pull down",
+  "separable": false,
+  "meaning": "earn",
+  "example": "He pulls down about $300,000 a year."
+ },
+ {
+  "verb": "pull in",
+  "separable": false,
+  "meaning": "park (a vehicle)",
+  "example": "Mark pulled in too quickly and crashed into the wall."
+ },
+ {
+  "verb": "pull out",
+  "separable": false,
+  "meaning": "depart (a vehicle)",
+  "example": "Our train pulls out at 8:00, so don't be late."
+ },
+ {
+  "verb": "pull through",
+  "separable": false,
+  "meaning": "barely survive",
+  "example": "I didn't think she was going to make it, but she pulled through in the end."
+ },
+ {
+  "verb": "put across",
+  "separable": true,
+  "meaning": "communicate (an idea or suggestion) clearly so that it is understood",
+  "example": "I thought Ms. Smith put her ideas across rather clearly in the meeting."
+ },
+ {
+  "verb": "put away",
+  "separable": true,
+  "meaning": "return to the proper place of storage",
+  "example": "I told you kids to put your toys away."
+ },
+ {
+  "verb": "put down",
+  "separable": true,
+  "meaning": "insult, say bad things about",
+  "example": "She always puts down people who don't share her opinions."
+ },
+ {
+  "verb": "put in",
+  "separable": false,
+  "meaning": "officially submit a request (in the armed forces or public services)",
+  "example": "He put in for a transfer to the division in Los Angeles."
+ },
+ {
+  "verb": "put off",
+  "separable": true,
+  "meaning": "postpone",
+  "example": "Don't put off your work - do it now!"
+ },
+ {
+  "verb": "put on",
+  "separable": true,
+  "meaning": "wear",
+  "example": "Make sure you put on a sweater before you go outside."
+ },
+ {
+  "verb": "put on",
+  "separable": true,
+  "meaning": "deceive",
+  "example": "I didn't believe a thing he said. I think he was putting me on."
+ },
+ {
+  "verb": "put out",
+  "separable": true,
+  "meaning": "extinguish (a fire)",
+  "example": "Don't use water to put out a grease fire."
+ },
+ {
+  "verb": "put out",
+  "separable": true,
+  "meaning": "inconvenience someone",
+  "example": "I don't want to put you out, but could you pick me up at the airport."
+ },
+ {
+  "verb": "put out",
+  "separable": false,
+  "meaning": "spend (usually used with unreasonably large sums of money)",
+  "example": "I can't put out that much money each month."
+ },
+ {
+  "verb": "put up",
+  "separable": true,
+  "meaning": "have a guest stay in your house for a short time",
+  "example": "Can you put me up while I'm in town."
+ },
+ {
+  "verb": "put up with",
+  "separable": false,
+  "meaning": "tolerate",
+  "example": "Sandy will not put up with smoking in her house."
+ },
+ {
+  "verb": "run into",
+  "separable": false,
+  "meaning": "meet unexpectedly",
+  "example": "I ran into my English teacher at the movies last night. She's so nice!"
+ },
+ {
+  "verb": "run off",
+  "separable": true,
+  "meaning": "make leave",
+  "example": "The new government is trying to run the drug traffickers off."
+ },
+ {
+  "verb": "run off",
+  "separable": true,
+  "meaning": "reproduce (photocopies)",
+  "example": "Would you mind running off 10 copies of this document for me?"
+ },
+ {
+  "verb": "run off",
+  "separable": false,
+  "meaning": "leave quickly",
+  "example": "Why did you run off after the party?"
+ },
+ {
+  "verb": "run off",
+  "separable": false,
+  "meaning": "waste water",
+  "example": "You shouldn't swim where the sewage runs off into the ocean."
+ },
+ {
+  "verb": "run out of",
+  "separable": false,
+  "meaning": "not have any more of something",
+  "example": "We ran out of milk this morning, so we need to go to the store."
+ },
+ {
+  "verb": "quiet down",
+  "separable": true,
+  "meaning": "be quiet, or cause to be quiet",
+  "example": "The neighbors told us to quiet down last night or they would call the police."
+ },
+ {
+  "verb": "read up on",
+  "separable": false,
+  "meaning": "research a topic for a reason",
+  "example": "I need to read up on the company before I go on the job interview."
+ },
+ {
+  "verb": "ring up",
+  "separable": true,
+  "meaning": "telephone",
+  "example": "Jack rung me up last night at 3:00 in the morning."
+ },
+ {
+  "verb": "rule out",
+  "separable": true,
+  "meaning": "eliminate",
+  "example": "I wouldn't rule out the possibility of moving to another country if I get a good job offer."
+ },
+ {
+  "verb": "run across",
+  "separable": false,
+  "meaning": "find or meet unexpectedly",
+  "example": "I ran across some old photos while I was cleaning my house."
+ },
+ {
+  "verb": "run against",
+  "separable": false,
+  "meaning": "compete in an election",
+  "example": "Gore ran against Bush in the 2000 elections in the U.S.A."
+ },
+ {
+  "verb": "run away",
+  "separable": false,
+  "meaning": "leave home permanently before you are a legal adult",
+  "example": "The child ran away because her parents beat her."
+ },
+ {
+  "verb": "run away from",
+  "separable": false,
+  "meaning": "escape from",
+  "example": "The child ran away from its parents."
+ },
+ {
+  "verb": "run down",
+  "separable": true,
+  "meaning": "trace",
+  "example": "Have you run down those phone numbers I asked for last week?"
+ },
+ {
+  "verb": "run down",
+  "separable": true,
+  "meaning": "criticize",
+  "example": "My boss runs everyone down."
+ },
+ {
+  "verb": "run down",
+  "separable": true,
+  "meaning": "hit with a car",
+  "example": "My dog was run down by a bus."
+ },
+ {
+  "verb": "run down",
+  "separable": false,
+  "meaning": "loose power, be very tired",
+  "example": "You need to wind your watch so it doesn't run down."
+ },
+ {
+  "verb": "run for",
+  "separable": false,
+  "meaning": "campaign for a government position",
+  "example": "Gore is running for president of the U.S.A."
+ },
+ {
+  "verb": "save up",
+  "separable": true,
+  "meaning": "accumulate (money)",
+  "example": "I hope I will be able to save up enough money to go to school."
+ },
+ {
+  "verb": "see about",
+  "separable": false,
+  "meaning": "arrange or consider something",
+  "example": "My dad said he was going to see about buying me a car."
+ },
+ {
+  "verb": "see off",
+  "separable": true,
+  "meaning": "say good-bye to someone at the beginning of their trip (at the airport, train station)",
+  "example": "Did you see your sister off at the train station?"
+ },
+ {
+  "verb": "see to",
+  "separable": false,
+  "meaning": "make sure something happens, arrange",
+  "example": "I'll see to it that Mr. Ramirez gets your message."
+ },
+ {
+  "verb": "see through",
+  "separable": true,
+  "meaning": "finish something despite difficulties",
+  "example": "Are you going to be able to see your studies through now that you have a baby?"
+ },
+ {
+  "verb": "sell out",
+  "separable": true,
+  "meaning": "tell on someone",
+  "example": "My partner in crime sold me out for a reduced jail sentence."
+ },
+ {
+  "verb": "set up",
+  "separable": true,
+  "meaning": "arrange a relationship",
+  "example": "My mom set me up with her friend's son."
+ },
+ {
+  "verb": "set up",
+  "separable": true,
+  "meaning": "falsely incriminate a person",
+  "example": "I don't think he killed those men. Somebody set him up."
+ },
+ {
+  "verb": "set up",
+  "separable": false,
+  "meaning": "arrange (an appointment, a meeting,etc.)",
+  "example": "I set up an appointment with my doctor at 3:30 this afternoon."
+ },
+ {
+  "verb": "settle on",
+  "separable": false,
+  "meaning": "make a decision after a period of time",
+  "example": "I settled on the job at the oil company."
+ },
+ {
+  "verb": "settle up",
+  "separable": false,
+  "meaning": "pay one's debts",
+  "example": "We need to settle up before you move."
+ },
+ {
+  "verb": "show off",
+  "separable": true,
+  "meaning": "show to everybody with a lot of pride",
+  "example": "He always shows off his new things."
+ },
+ {
+  "verb": "show off",
+  "separable": false,
+  "meaning": "boast, draw attention to oneself",
+  "example": "Young boys show off in order to impress girls."
+ },
+ {
+  "verb": "show up",
+  "separable": true,
+  "meaning": "make someone seem inferior",
+  "example": "He's always trying to show up his co-workers in order to get ahead."
+ },
+ {
+  "verb": "show up",
+  "separable": false,
+  "meaning": "arrive without previous notice",
+  "example": "I hadn't seen my cousin for years, and all of a sudden, he showed up at my workplace yesterday!"
+ },
+ {
+  "verb": "shut off",
+  "separable": true,
+  "meaning": "stop from functioning",
+  "example": "If you don't pay your electric bill, your power is going to get shut off."
+ },
+ {
+  "verb": "shut up",
+  "separable": true,
+  "meaning": "make quiet",
+  "example": "Would someone shut him up! He's talking so loudly that we're going to get in trouble."
+ },
+ {
+  "verb": "slow down",
+  "separable": true,
+  "meaning": "make move more slowly",
+  "example": "Because Mary's level in English is lower than the rest of the students, she slows the class down."
+ },
+ {
+  "verb": "slow up",
+  "separable": true,
+  "meaning": "make move more slowly",
+  "example": "Because Mary's level in English is lower than the rest of the students, she slows the class up."
+ },
+ {
+  "verb": "spell out",
+  "separable": true,
+  "meaning": "to explain something in a detailed way so that the meaning is clearly understood",
+  "example": "He's so stupid that you have to spell everything our for him."
+ },
+ {
+  "verb": "stand by",
+  "separable": false,
+  "meaning": "wait",
+  "example": "I need you to stand by and answer the phone when my broker calls."
+ },
+ {
+  "verb": "stand for",
+  "separable": false,
+  "meaning": "represent",
+  "example": "SCUBA stands for \"self contained underwater breathing apparatus.\""
+ },
+ {
+  "verb": "stand for",
+  "separable": false,
+  "meaning": "tolerate",
+  "example": "I won't stand for people criticizing me."
+ },
+ {
+  "verb": "stand out",
+  "separable": false,
+  "meaning": "be very noticeable",
+  "example": "Soledad is so beautiful! She really stands out in a crowd."
+ },
+ {
+  "verb": "stand up",
+  "separable": true,
+  "meaning": "not arrive to a date or an appointment (inf.)",
+  "example": "I arranged to meet Joe at the library at 8:00, but he stood me up. I hope he has a good excuse."
+ },
+ {
+  "verb": "stand up for",
+  "separable": false,
+  "meaning": "defend (something one believes in)",
+  "example": "Every individual must stand up for what they believe in."
+ },
+ {
+  "verb": "stand up to",
+  "separable": false,
+  "meaning": "defend oneself against someone or something",
+  "example": "I think you should stand up to your older brother and tell him to stop pushing you around."
+ },
+ {
+  "verb": "stay over",
+  "separable": false,
+  "meaning": "spend the night at a person's house",
+  "example": "It takes you so long to take the bus home, so why don't you just stay over?"
+ },
+ {
+  "verb": "stick it to",
+  "separable": false,
+  "meaning": "severely criticize a person (inf.)",
+  "example": "My boss really stuck it to me when I arrived late to work for the third time this week."
+ },
+ {
+  "verb": "stick to",
+  "separable": false,
+  "meaning": "persevere, keep trying",
+  "example": "Even though English is a hard language to master, you must stick to it!"
+ },
+ {
+  "verb": "stick up for",
+  "separable": false,
+  "meaning": "defend oneself or opinions",
+  "example": "Joseph joined the army because he believes he must stick up for his country."
+ },
+ {
+  "verb": "take after",
+  "separable": false,
+  "meaning": "resemble a parent or relative",
+  "example": "I take after my father. Who do you take after?"
+ },
+ {
+  "verb": "take away",
+  "separable": true,
+  "meaning": "remove, seize or capture",
+  "example": "The soldiers took the captives away."
+ },
+ {
+  "verb": "take back",
+  "separable": true,
+  "meaning": "retract something you said",
+  "example": "I demand that you take back what you said."
+ },
+ {
+  "verb": "take back",
+  "separable": true,
+  "meaning": "return an item to a store",
+  "example": "The dress my grandmother bought for me didn't fit, so I took it back and exchanged it for a pair of pants."
+ },
+ {
+  "verb": "take down",
+  "separable": true,
+  "meaning": "write down what is said",
+  "example": "Would you mind taking down my messages while I am on vacation?"
+ },
+ {
+  "verb": "take down",
+  "separable": true,
+  "meaning": "remove (from a high place)",
+  "example": "The city government made the shop take down their bright, neon sign."
+ },
+ {
+  "verb": "take for",
+  "separable": true,
+  "meaning": "consider, view as",
+  "example": "Do you take me for an idiot?"
+ },
+ {
+  "verb": "take in",
+  "separable": true,
+  "meaning": "learning",
+  "example": "Are you taking in all of these phrasal verbs?"
+ },
+ {
+  "verb": "take in",
+  "separable": true,
+  "meaning": "deceive a person",
+  "example": "He was taken in by the con artist."
+ },
+ {
+  "verb": "take in",
+  "separable": true,
+  "meaning": "make smaller when sewing",
+  "example": "I lost weight, so I need to take some of my skirts to the tailor to have them taken in."
+ },
+ {
+  "verb": "take off",
+  "separable": true,
+  "meaning": "when a plane or rocket leaves the ground",
+  "example": "My stomach felt funny when the plane took off."
+ },
+ {
+  "verb": "take off",
+  "separable": true,
+  "meaning": "remove",
+  "example": "In many cultures, it is appropriate to take off your shoes when entering a house."
+ },
+ {
+  "verb": "take off",
+  "separable": true,
+  "meaning": "leave work or school for a period of time",
+  "example": "I was sick last week, so I took a few days off of work."
+ },
+ {
+  "verb": "take off",
+  "separable": false,
+  "meaning": "leave",
+  "example": "We took off after dinner."
+ },
+ {
+  "verb": "take on",
+  "separable": false,
+  "meaning": "accept (responsibilities, work)",
+  "example": "She has taken on too much responsibility in this project."
+ },
+ {
+  "verb": "take over",
+  "separable": true,
+  "meaning": "take control of",
+  "example": "Who is going to take over the family business when Aretha's father dies?"
+ },
+ {
+  "verb": "take out",
+  "separable": true,
+  "meaning": "accompany a person on a date (for dinner, the movies)",
+  "example": "I can't meet you tonight because I am taking Fernanda out to dinner."
+ },
+ {
+  "verb": "take up",
+  "separable": true,
+  "meaning": "begin a new hobby",
+  "example": "Have you taken up any new hobbies since you moved here?"
+ },
+ {
+  "verb": "take up",
+  "separable": true,
+  "meaning": "discuss (at a later date)",
+  "example": "We should take this issue up in the meeting tomorrow."
+ },
+ {
+  "verb": "take up",
+  "separable": true,
+  "meaning": "shorten a garment when sewing",
+  "example": "This dress is too long, I am going to take it up."
+ },
+ {
+  "verb": "take up",
+  "separable": false,
+  "meaning": "occupy space",
+  "example": "This couch takes up too much space in the living room."
+ },
+ {
+  "verb": "talk back",
+  "separable": false,
+  "meaning": "respond in an impolite way to an adult",
+  "example": "Don't talk back!"
+ },
+ {
+  "verb": "talk back to",
+  "separable": false,
+  "meaning": "respond in an impolite way to an adult",
+  "example": "Children should not talk back to their parents."
+ },
+ {
+  "verb": "talk over",
+  "separable": true,
+  "meaning": "discuss",
+  "example": "I hope my parents talk their relationship problems over before they get divorced."
+ },
+ {
+  "verb": "tear down",
+  "separable": true,
+  "meaning": "destroy",
+  "example": "The county decided to tear down the dilapidated school and build a new one."
+ },
+ {
+  "verb": "tear up",
+  "separable": true,
+  "meaning": "tear or rip into small pieces",
+  "example": "I always tear up my personal papers before I throw them out."
+ },
+ {
+  "verb": "tell off",
+  "separable": true,
+  "meaning": "criticize a person severely, reprimand (inf.)",
+  "example": "Carolina told me off when she found out I was gossiping about her date with Martin."
+ },
+ {
+  "verb": "tell on",
+  "separable": false,
+  "meaning": "report a crime to the police or bad behavior to a parent",
+  "example": "Every time I did something wrong when I was a child, my sister would tell on me."
+ },
+ {
+  "verb": "think over",
+  "separable": true,
+  "meaning": "consider",
+  "example": "Think over the offer before you sign the contract."
+ },
+ {
+  "verb": "think through",
+  "separable": true,
+  "meaning": "consider carefully",
+  "example": "You need to think this through carefully before you make a decision."
+ },
+ {
+  "verb": "think up",
+  "separable": true,
+  "meaning": "create or invent a false story",
+  "example": "I need to think up an excuse for not going to her party."
+ },
+ {
+  "verb": "throw away",
+  "separable": true,
+  "meaning": "discard",
+  "example": "Don't throw away those bottles; we can recycle them."
+ },
+ {
+  "verb": "throw out",
+  "separable": true,
+  "meaning": "discard",
+  "example": "I asked him not to throw out the Sunday newspaper because I wanted to save an article."
+ },
+ {
+  "verb": "throw out",
+  "separable": true,
+  "meaning": "remove by force from (a room, school, a house, etc.)",
+  "example": "Mary threw out her roommate because she stopped paying rent."
+ },
+ {
+  "verb": "throw up",
+  "separable": false,
+  "meaning": "vomit",
+  "example": "If you drink too much alcohol, you might throw up."
+ },
+ {
+  "verb": "tie up",
+  "separable": true,
+  "meaning": "tie securely",
+  "example": "When we dock, make sure you tie the boat up."
+ },
+ {
+  "verb": "tire out",
+  "separable": true,
+  "meaning": "cause someone to be very tired",
+  "example": "Speaking English all day tires me out."
+ },
+ {
+  "verb": "touch on",
+  "separable": false,
+  "meaning": "talk about for a short time",
+  "example": "The presidential candidates touched on the subject of health care during the debates."
+ },
+ {
+  "verb": "touch up",
+  "separable": true,
+  "meaning": "make the final improvements",
+  "example": "We didn't paint the whole kitchen, we just touched up the cabinets."
+ },
+ {
+  "verb": "try on",
+  "separable": true,
+  "meaning": "put on to make sure a piece of clothing fits",
+  "example": "Try on the pants before you buy them."
+ },
+ {
+  "verb": "try out",
+  "separable": true,
+  "meaning": "test",
+  "example": "Try out this massage chair - it feels great!"
+ },
+ {
+  "verb": "turn away",
+  "separable": true,
+  "meaning": "refuse to deal with or give service",
+  "example": "They turned us away at the border because we didn't have visas."
+ },
+ {
+  "verb": "turn around",
+  "separable": true,
+  "meaning": "change or reverse direction",
+  "example": "Turn the car around and go back home."
+ },
+ {
+  "verb": "turn down",
+  "separable": true,
+  "meaning": "refuse an offer; reject an application",
+  "example": "She turned down the new job in New York, because she didn't want to move."
+ },
+ {
+  "verb": "turn down",
+  "separable": true,
+  "meaning": "lower the volume or intensity of a TV, radio, or other machine",
+  "example": "I'm studying! Please turn down the TV."
+ },
+ {
+  "verb": "turn in",
+  "separable": true,
+  "meaning": "submit",
+  "example": "You need to turn your essays in next week."
+ },
+ {
+  "verb": "turn in",
+  "separable": false,
+  "meaning": "go to bed (inf.)",
+  "example": "It's getting late. I think it is about time to turn in."
+ },
+ {
+  "verb": "turn into",
+  "separable": false,
+  "meaning": "become something different, transform",
+  "example": "When she kissed the frog, it turned into a handsome prince."
+ },
+ {
+  "verb": "turn off",
+  "separable": true,
+  "meaning": "stop the function of (a stove, a water faucet, a car, etc.)",
+  "example": "Don't forget to turn off the iron before you leave the house."
+ },
+ {
+  "verb": "turn on",
+  "separable": false,
+  "meaning": "attack unexpectedly",
+  "example": "The pit bull suddenly turned on the small child."
+ },
+ {
+  "verb": "turn on",
+  "separable": true,
+  "meaning": "start the function of a TV, a radio, a machine",
+  "example": "Turn on the TV. The baseball game starts in a few minutes."
+ },
+ {
+  "verb": "turn out",
+  "separable": true,
+  "meaning": "produce",
+  "example": "The weavers can turn out two or three rugs a month."
+ },
+ {
+  "verb": "turn out",
+  "separable": true,
+  "meaning": "switch off a light",
+  "example": "Turn out the light before you go to bed."
+ },
+ {
+  "verb": "turn out",
+  "separable": false,
+  "meaning": "audience members to a function",
+  "example": "Over 100,000 people turned out for the concert."
+ },
+ {
+  "verb": "turn out",
+  "separable": false,
+  "meaning": "end up being",
+  "example": "She turned out to be the murderer after all."
+ },
+ {
+  "verb": "turn over",
+  "separable": true,
+  "meaning": "give to authorities (said of evidence or stolen / lost property)",
+  "example": "They turned the wallet over to the police."
+ },
+ {
+  "verb": "turn up",
+  "separable": true,
+  "meaning": "increase the volume or intensity of a TV, radio, or other machine",
+  "example": "Turn up the TV. I can't hear what they're saying."
+ },
+ {
+  "verb": "turn up",
+  "separable": false,
+  "meaning": "find unexpectedly",
+  "example": "My keys turned up in the bedroom."
+ },
+ {
+  "verb": "watch out",
+  "separable": false,
+  "meaning": "be careful",
+  "example": "Watch out - there's a rattlesnake!"
+ },
+ {
+  "verb": "watch out for",
+  "separable": false,
+  "meaning": "be careful of",
+  "example": "Watch out for snakes while you are hiking in the desert."
+ },
+ {
+  "verb": "wear off",
+  "separable": false,
+  "meaning": "disappear after a period of time",
+  "example": "The affects of the medicine will wear off after a few hours."
+ },
+ {
+  "verb": "wear out",
+  "separable": true,
+  "meaning": "use until something is not useable anymore",
+  "example": "If you wear the same shoes everyday, you'll wear them out."
+ },
+ {
+  "verb": "wear out",
+  "separable": true,
+  "meaning": "cause to be very tired",
+  "example": "Her three kids wore me out."
+ },
+ {
+  "verb": "wind up",
+  "separable": false,
+  "meaning": "finish (inf.)",
+  "example": "If he doesn't get his act together, he is going to wind up in jail."
+ },
+ {
+  "verb": "wind up",
+  "separable": true,
+  "meaning": "tighten the spring of a watch or similar machine",
+  "example": "He wound up the toy dog and set it on the floor."
+ },
+ {
+  "verb": "wind up",
+  "separable": true,
+  "meaning": "cause an animal or a child to behave wildly",
+  "example": "The kids always get wound up when Uncle Henry comes over."
+ },
+ {
+  "verb": "wipe out",
+  "separable": true,
+  "meaning": "massacre or destroy",
+  "example": "The tidal wave wiped out the small fishing village."
+ },
+ {
+  "verb": "wipe out",
+  "separable": true,
+  "meaning": "cause to be very tired",
+  "example": "After surfing all day, I was completely wiped out."
+ },
+ {
+  "verb": "work out",
+  "separable": true,
+  "meaning": "solve",
+  "example": "I hope you two can work out your problems."
+ },
+ {
+  "verb": "work out",
+  "separable": false,
+  "meaning": "exercise",
+  "example": "I work out three times a week at the fitness center."
+ },
+ {
+  "verb": "work out",
+  "separable": false,
+  "meaning": "be successful",
+  "example": "I am glad your new catering business is working out."
+ },
+ {
+  "verb": "write down",
+  "separable": true,
+  "meaning": "record",
+  "example": "Write down the directions so you don't forget them."
+ },
+ {
+  "verb": "write out",
+  "separable": true,
+  "meaning": "write down every word or letter",
+  "example": "He wrote out the lyrics so I could understand what the singer was"
+ },
+ {
+  "verb": "use up",
+  "separable": true,
+  "meaning": "use all of something",
+  "example": "I used up all of the soap, so we need to buy some more."
+ },
+ {
+  "verb": "veer away from",
+  "separable": false,
+  "meaning": "stay away from, avoid",
+  "example": "I veer away from the same old summer blockbuster films."
+ },
+ {
+  "verb": "wait on",
+  "separable": false,
+  "meaning": "serve, service (a table)",
+  "example": "Each waitress waits on three different tables in the restaurant."
+ },
+ {
+  "verb": "wait up",
+  "separable": false,
+  "meaning": "not sleep because you are waiting for something or someone",
+  "example": "Don't wait up."
+ },
+ {
+  "verb": "wait up for",
+  "separable": false,
+  "meaning": "not sleep because you are waiting for someone or something",
+  "example": "Let's wait up for Mary to see how her date went."
+ },
+ {
+  "verb": "wake up",
+  "separable": true,
+  "meaning": "awaken someone",
+  "example": "The car alarm woke me up at 6:00 in the morning."
+ },
+ {
+  "verb": "wake up",
+  "separable": false,
+  "meaning": "awaken",
+  "example": "Wake up. It's time to get ready for work."
+ },
+ {
+  "verb": "wash up",
+  "separable": false,
+  "meaning": "clean oneself",
+  "example": "Make sure you wash up before dinner."
+ },
+ {
+  "verb": "wash up",
+  "separable": true,
+  "meaning": "clean",
+  "example": "If we work together, we can wash the kitchen up in a few minutes. saying."
+ },
+ {
+  "verb": "write up",
+  "separable": true,
+  "meaning": "prepare a report",
+  "example": "He wrote up a business proposal in order to get a loan."
+ },
+ {
+  "verb": "yak on",
+  "separable": false,
+  "meaning": "to continue talking in an annoying way (\"on\" can be repeated for emphasis)",
+  "example": "He just yakked on and on and on."
+ },
+ {
+  "verb": "yak on about",
+  "separable": false,
+  "meaning": "to continue talking in an annoying way about something (\"on\" can be repeated for emphasis)",
+  "example": "She just yakked on and on about her husband's new job."
+ },
+ {
+  "verb": "yammer on",
+  "separable": false,
+  "meaning": "to talk in an annoying way or complain (\"on\" can be repeated for emphasis)",
+  "example": "They yammered on and on and on."
+ },
+ {
+  "verb": "yammer on about",
+  "separable": false,
+  "meaning": "to talk in an annoying way about something or complain about (\"on\" can be repeated for emphasis)",
+  "example": "He just yammered on and on about how horrible the waiter was."
+ }
+]
