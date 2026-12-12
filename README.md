@@ -1,5 +1,5 @@
 # Phrasal Verb Live
 Run: `npm start` (Node 18+, no dependencies).
 Host: /host  Players: /  (or /?code=123456)
-Edit questions.json to add questions: {s:'sentence with ___', a:answer, o:[answer, d1,d2,d3], m:meaning}.
-Deploy free: push to GitHub, create a Render 'Web Service', build command `npm install`, start command `npm start`.
+Questions are generated at runtime from `phrasal_verbs.json` (verb, meaning, example, separable). Add or edit entries there; no code changes needed.
+Deploy: push to GitHub, Render Web Service, build `npm install`, start `npm start`.

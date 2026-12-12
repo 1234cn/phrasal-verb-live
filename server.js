@@ -1,76 +1,210 @@
-
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
-const ALL_Q = JSON.parse(fs.readFileSync(path.join(__dirname, 'questions.json'), 'utf8'));
-const QUESTION_TIME = 20;   // seconds
-const REVEAL_TIME = 6;      // seconds
-const rooms = {};
+const MAX_MISSES = 3;                       // AFK once a player has missed MORE than this many in a row
+const LIMITS = { answerTime: [5, 120, 20], revealTime: [3, 60, 8], count: [3, 50, 15] }; // [min, max, default]
 
+let DATA;
+try { DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'phrasal_verbs.json'), 'utf8')); }
+catch (e) { console.error('Cannot read phrasal_verbs.json: ' + e.message); process.exit(1); }
+
+const byVerb = new Map();
+DATA.forEach((e, i) => { if (!byVerb.has(e.verb)) byVerb.set(e.verb, []); byVerb.get(e.verb).push(i); });
+
+// ---------- helpers ----------
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const newCode = () => { let c; do { c = String(crypto.randomInt(100000, 999999)); } while (rooms[c]); return c; };
 const id = () => crypto.randomBytes(8).toString('hex');
+const clamp = (key, v, cur) => { const [lo, hi, def] = LIMITS[key]; v = parseInt(v, 10); if (!Number.isFinite(v)) return cur === undefined ? def : cur; return Math.min(hi, Math.max(lo, v)); };
 
-function leaderboard(r) {
-  return Object.values(r.players).map(p => ({ name: p.name, score: p.score, connected: p.res !== null }))
-    .sort((a, b) => b.score - a.score);
+const STOP = new Set('the and for with from something someone one that this not into your you your out off over make take give get become being have has are was were its their his her them they who what when how very more some any can will would about than then also just like such'.split(' '));
+const SYN = { discover: 'find', locate: 'find', spot: 'find', accident: 'unexpectedly', accidentally: 'unexpectedly', unexpected: 'unexpectedly', chance: 'unexpectedly', reprimand: 'criticize', scold: 'criticize', rebuke: 'criticize', chastise: 'criticize', postpone: 'delay', endure: 'tolerate', withstand: 'tolerate', resist: 'tolerate', start: 'begin', stop: 'quit', cease: 'quit', abandon: 'quit', happen: 'occur', occur: 'occur', examine: 'investigate', inspect: 'investigate', explode: 'explode', destroy: 'destroy', demolish: 'destroy', depend: 'rely', reduce: 'decrease', lessen: 'decrease', diminish: 'decrease', eliminate: 'remove', exclude: 'remove', omit: 'remove', discard: 'remove', submit: 'hand', distribute: 'hand', visit: 'visit', continue: 'continue', persevere: 'continue', persist: 'continue', recover: 'recover', tired: 'tired', exhausted: 'tired', calculate: 'add', sum: 'add', arrange: 'arrange', organise: 'arrange', organize: 'arrange', interrupt: 'interrupt', refuse: 'reject', reject: 'reject', decline: 'reject' };
+const tokens = s => new Set(String(s).toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).filter(w => w.length > 2 && !STOP.has(w)).map(w => SYN[w] || w));
+function similar(a, b) {
+  const A = tokens(a), B = tokens(b);
+  if (!A.size || !B.size) return a.toLowerCase() === b.toLowerCase();
+  let inter = 0; A.forEach(w => { if (B.has(w)) inter++; });
+  return inter / Math.min(A.size, B.size) >= 0.6;
 }
-function send(res, event, data) { if (res) try { res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`); } catch (e) {} }
-function toAll(r, event, data) { send(r.host, event, data); Object.values(r.players).forEach(p => send(p.res, event, data)); }
-function lobby(r) { toAll(r, 'lobby', { code: r.code, players: leaderboard(r).map(p => p.name), total: r.questions.length }); }
+const related = (a, b) => a === b || a.startsWith(b + ' ') || b.startsWith(a + ' ');
+
+// ---------- blank-finding for sentence questions ----------
+const IRR = { be: ['am','is','are','was','were','been','being'], bear: ['bore','borne'], blow: ['blew','blown'], break: ['broke','broken'], bring: ['brought'], burn: ['burnt'], buy: ['bought'], catch: ['caught'], come: ['came'], do: ['did','done','does'], draw: ['drew','drawn'], drive: ['drove','driven'], eat: ['ate','eaten'], fall: ['fell','fallen'], feel: ['felt'], find: ['found'], get: ['got','gotten'], give: ['gave','given'], go: ['went','gone','goes'], grow: ['grew','grown'], hang: ['hung'], have: ['had','has'], hear: ['heard'], hold: ['held'], keep: ['kept'], lay: ['laid'], leave: ['left'], lie: ['lay','lain','lying'], light: ['lit'], make: ['made'], pay: ['paid'], ring: ['rang','rung'], run: ['ran'], see: ['saw','seen'], sell: ['sold'], show: ['shown'], spell: ['spelt'], stand: ['stood'], stick: ['stuck'], take: ['took','taken'], tear: ['tore','torn'], tell: ['told'], think: ['thought'], throw: ['threw','thrown'], wake: ['woke','woken'], wear: ['wore','worn'], wind: ['wound'], write: ['wrote','written'], pull: [], put: [], cut: [], let: [], set: [], shut: [], hit: [], read: [] };
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function forms(w) {
+  const s = new Set([w, w + 's', w + 'es', w + 'ed', w + 'd', w + 'ing']);
+  (IRR[w] || []).forEach(x => s.add(x));
+  if (w.endsWith('e')) s.add(w.slice(0, -1) + 'ing');
+  if (w.endsWith('y')) { s.add(w.slice(0, -1) + 'ies'); s.add(w.slice(0, -1) + 'ied'); }
+  const l = w[w.length - 1]; s.add(w + l + 'ed'); s.add(w + l + 'ing');
+  return [...s];
+}
+function findBlank(e) {
+  const words = e.verb.split(' ');
+  const re = new RegExp("(^|[^A-Za-z'])(" + forms(words[0]).map(esc).join('|') + ')((?:\\s+' + words.slice(1).map(esc).join(')(?:\\s+') + '))(?![A-Za-z])', 'i');
+  const m = re.exec(e.example);
+  if (!m) return null;
+  const start = m.index + m[1].length;
+  const hit = e.example.slice(start, m.index + m[0].length);
+  return { before: e.example.slice(0, start), hit, after: e.example.slice(m.index + m[0].length) };
+}
+
+function pickDistractors(e, n) {
+  const pool = [];
+  for (const [verb, idxs] of byVerb) {
+    if (related(verb, e.verb)) continue;
+    if (idxs.some(j => similar(DATA[j].meaning, e.meaning))) continue;
+    pool.push(verb);
+  }
+  const fw = v => v.split(' ')[0], lw = v => v.split(' ').slice(-1)[0];
+  const out = [];
+  const add = v => { if (out.length < n && !out.includes(v)) out.push(v); };
+  shuffle(pool.filter(v => fw(v) === fw(e.verb))).slice(0, 3).forEach(add);
+  shuffle(pool).forEach(add);
+  return out;
+}
+
+function buildQuestion(idx) {
+  const e = DATA[idx];
+  const blank = findBlank(e);
+  const kind = blank && crypto.randomInt(2) === 0 ? 'sentence' : 'meaning';
+  const verbs = shuffle([e.verb, ...pickDistractors(e, 3)]);
+  const meaningsOf = v => v === e.verb ? [e.meaning] : byVerb.get(v).map(j => DATA[j].meaning).filter((m, i, a) => a.indexOf(m) === i).slice(0, 3);
+  return {
+    kind, idx, meaning: e.meaning, sentence: kind === 'sentence' ? blank : null,
+    options: verbs, correct: verbs.indexOf(e.verb), optMeanings: verbs.map(meaningsOf)
+  };
+}
+
+function pickEntries(r, n) {
+  let pool = DATA.map((_, i) => i).filter(i => !r.used.has(i));
+  const verbsLeft = new Set(pool.map(i => DATA[i].verb));
+  if (verbsLeft.size < n) { r.used.clear(); pool = DATA.map((_, i) => i); }
+  const chosen = [], seen = new Set();
+  for (const i of shuffle(pool)) {
+    if (chosen.length >= n) break;
+    if (seen.has(DATA[i].verb)) continue;
+    seen.add(DATA[i].verb); chosen.push(i); r.used.add(i);
+  }
+  return chosen;
+}
+
+// ---------- rooms ----------
+const rooms = {};
+const newCode = () => { let c; do { c = String(crypto.randomInt(100000, 1000000)); } while (rooms[c]); return c; };
+
+const send = (res, event, data) => { if (res) try { res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`); } catch (e) {} };
+const players = r => Object.entries(r.players);
+const board = r => players(r).map(([, p]) => ({ name: p.name, score: p.score, afk: p.afk, online: !!p.res })).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+const isActive = p => !!p.res && !p.afk;
+
+function lobbyPayload(r) {
+  return { code: r.code, players: players(r).filter(([, p]) => p.res).map(([, p]) => p.name), settings: r.settings };
+}
+function broadcastLobby(r) {
+  const d = lobbyPayload(r);
+  send(r.host, 'lobby', d); players(r).forEach(([, p]) => send(p.res, 'lobby', d));
+}
+function questionPayload(r, p) {
+  const q = r.q;
+  const left = Math.max(0, r.qTime - (Date.now() - r.startAt) / 1000);
+  return {
+    n: r.index + 1, total: r.questions.length, kind: q.kind, meaning: q.meaning,
+    text: q.kind === 'sentence' ? q.sentence.before + '___' + q.sentence.after : null,
+    options: q.options, time: r.qTime, left: Math.round(left * 10) / 10,
+    picked: p ? p.choice : null, afk: p ? p.afk : false,
+    answered: Object.keys(r.answers).length, active: players(r).filter(([, x]) => isActive(x)).length
+  };
+}
+function revealPayload(r, p) {
+  const q = r.q;
+  const d = {
+    n: r.index + 1, total: r.questions.length, kind: q.kind, meaning: q.meaning, sentence: q.sentence,
+    options: q.options.map((v, i) => ({ verb: v, meanings: q.optMeanings[i], correct: i === q.correct, count: r.counts[i] })),
+    correct: q.correct, top: board(r).slice(0, 5), last: r.index + 1 >= r.questions.length,
+    revealTime: r.revealTime, left: Math.max(0, Math.round((r.revealTime - (Date.now() - r.revealAt) / 1000) * 10) / 10)
+  };
+  if (p) {
+    const all = board(r);
+    d.you = { choice: p.choice, ok: p.lastOk, pts: p.lastPts };
+    d.score = p.score; d.rank = all.findIndex(b => b.name === p.name) + 1; d.of = all.length; d.afk = p.afk;
+  }
+  return d;
+}
+const endPayload = r => ({ board: board(r).slice(0, 50) });
+
+function syncTo(r, res, p) {
+  if (r.state === 'lobby') send(res, 'lobby', lobbyPayload(r));
+  else if (r.state === 'question') send(res, 'question', questionPayload(r, p));
+  else if (r.state === 'reveal') send(res, 'reveal', revealPayload(r, p));
+  else if (r.state === 'end') send(res, 'end', endPayload(r));
+}
 
 function startQuestion(r) {
-  const q = r.questions[r.index];
-  r.state = 'question';
-  r.answers = {};
-  r.startAt = Date.now();
-  const opts = shuffle(q.o);
-  r.current = { opts, correct: opts.indexOf(q.a) };
-  toAll(r, 'question', { n: r.index + 1, total: r.questions.length, text: q.s, options: opts, time: QUESTION_TIME, answered: 0, players: Object.keys(r.players).length });
+  r.q = r.questions[r.index];
+  r.state = 'question'; r.answers = {}; r.startAt = Date.now(); r.qTime = r.settings.answerTime;
+  players(r).forEach(([, p]) => { p.choice = null; });
+  send(r.host, 'question', questionPayload(r, null));
+  players(r).forEach(([, p]) => send(p.res, 'question', questionPayload(r, p)));
   clearTimeout(r.timer);
-  r.timer = setTimeout(() => reveal(r), QUESTION_TIME * 1000 + 300);
+  r.timer = setTimeout(() => reveal(r), r.qTime * 1000 + 300);
 }
+
 function reveal(r) {
   if (r.state !== 'question') return;
   clearTimeout(r.timer);
-  r.state = 'reveal';
-  const q = r.questions[r.index];
-  const counts = [0, 0, 0, 0];
-  Object.entries(r.players).forEach(([pid, p]) => {
+  r.state = 'reveal'; r.revealAt = Date.now(); r.revealTime = r.settings.revealTime;
+  r.counts = [0, 0, 0, 0];
+  players(r).forEach(([pid, p]) => {
     const a = r.answers[pid];
-    p.last = null;
+    p.lastOk = false; p.lastPts = 0;
     if (a) {
-      counts[a.choice]++;
-      const ok = a.choice === r.current.correct;
-      p.last = { ok, pts: 0 };
-      if (ok) {
-        const frac = Math.max(0, 1 - a.ms / (QUESTION_TIME * 1000));
-        p.last.pts = Math.round(500 + 500 * frac);
-        p.score += p.last.pts;
-        p.streak = (p.streak || 0) + 1;
-      } else p.streak = 0;
-    } else p.streak = 0;
+      r.counts[a.choice]++; p.misses = 0; p.afk = false;
+      if (a.choice === r.q.correct) {
+        p.lastOk = true;
+        p.lastPts = Math.round(500 + 500 * Math.max(0, 1 - a.ms / (r.qTime * 1000)));
+        p.score += p.lastPts;
+      }
+    } else {
+      p.misses++;
+      if (p.misses > MAX_MISSES) p.afk = true;
+    }
   });
-  const board = leaderboard(r);
-  const last = r.index + 1 >= r.questions.length;
-  Object.values(r.players).forEach(p => send(p.res, 'reveal', { correct: r.current.correct, answer: q.a, meaning: q.m, sentence: q.s.replace('___', q.a), you: p.last, score: p.score, rank: board.findIndex(b => b.name === p.name) + 1, last }));
-  send(r.host, 'reveal', { correct: r.current.correct, answer: q.a, meaning: q.m, sentence: q.s.replace('___', q.a), counts, board: board.slice(0, 5), last });
-  r.timer = setTimeout(() => next(r), REVEAL_TIME * 1000);
+  send(r.host, 'reveal', revealPayload(r, null));
+  players(r).forEach(([, p]) => send(p.res, 'reveal', revealPayload(r, p)));
+  r.timer = setTimeout(() => next(r), r.revealTime * 1000);
 }
+
 function next(r) {
   clearTimeout(r.timer);
   if (r.index + 1 >= r.questions.length) {
     r.state = 'end';
-    toAll(r, 'end', { board: leaderboard(r) });
+    send(r.host, 'end', endPayload(r)); players(r).forEach(([, p]) => send(p.res, 'end', endPayload(r)));
     return;
   }
-  r.index++;
+  r.index++; startQuestion(r);
+}
+
+function checkAllAnswered(r) {
+  if (r.state !== 'question') return;
+  const act = players(r).filter(([, p]) => isActive(p));
+  const done = Object.keys(r.answers).length;
+  send(r.host, 'progress', { answered: done, active: act.length });
+  if (act.length && act.every(([pid]) => r.answers[pid])) { clearTimeout(r.timer); r.timer = setTimeout(() => reveal(r), 600); }
+}
+
+function startGame(r, count) {
+  clearTimeout(r.timer);
+  r.settings.count = clamp('count', count, r.settings.count);
+  const ids = pickEntries(r, r.settings.count);
+  r.questions = ids.map(buildQuestion);
+  r.index = 0;
   startQuestion(r);
 }
 
+// ---------- http ----------
 function readBody(req) {
   return new Promise(resolve => {
     let b = '';
@@ -79,87 +213,117 @@ function readBody(req) {
   });
 }
 const json = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)); };
+const hostRoom = body => { const r = rooms[body.code]; return r && r.hostKey === body.hostKey ? r : null; };
+function applySettings(r, b) {
+  ['answerTime', 'revealTime', 'count'].forEach(k => { if (b[k] !== undefined) r.settings[k] = clamp(k, b[k], r.settings[k]); });
+}
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
 
-  if (req.method === 'POST' && p === '/api/create') {
-    const body = await readBody(req);
-    let n = parseInt(body.count, 10); if (!(n > 0)) n = 15; n = Math.min(n, ALL_Q.length);
-    const code = newCode();
-    const hostKey = id();
-    rooms[code] = { code, hostKey, host: null, players: {}, state: 'lobby', questions: shuffle(ALL_Q).slice(0, n), index: 0, answers: {}, created: Date.now() };
-    return json(res, 200, { code, hostKey });
+  if (req.method === 'POST') {
+    const b = await readBody(req);
+    if (p === '/api/create') {
+      const code = newCode(), hostKey = id();
+      rooms[code] = { code, hostKey, host: null, players: {}, state: 'lobby', questions: [], index: 0, answers: {}, used: new Set(), settings: { answerTime: LIMITS.answerTime[2], revealTime: LIMITS.revealTime[2], count: LIMITS.count[2] }, created: Date.now(), touched: Date.now() };
+      applySettings(rooms[code], b);
+      return json(res, 200, { code, hostKey });
+    }
+    if (p === '/api/join') {
+      const r = rooms[String(b.code || '').trim()];
+      const nm = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+      if (!r) return json(res, 404, { error: 'Game not found. Check the code.' });
+      if (!nm) return json(res, 400, { error: 'Enter a name.' });
+      r.touched = Date.now();
+      const found = players(r).find(([, x]) => x.name.toLowerCase() === nm.toLowerCase());
+      if (found) {
+        const [pid, x] = found;
+        if (x.res && !x.afk) return json(res, 400, { error: 'That name is in use by a connected player. Pick another name.' });
+        return json(res, 200, { pid, resumed: true, name: x.name });
+      }
+      const pid = id();
+      r.players[pid] = { name: nm, score: 0, res: null, misses: 0, afk: false, choice: null, lastOk: false, lastPts: 0 };
+      return json(res, 200, { pid, resumed: false, name: nm });
+    }
+    if (p === '/api/start') {
+      const r = hostRoom(b); if (!r) return json(res, 403, { error: 'Not allowed' });
+      if (r.state !== 'lobby') return json(res, 400, { error: 'Already started' });
+      applySettings(r, b);
+      if (!players(r).some(([, x]) => x.res)) return json(res, 400, { error: 'Wait for at least one player to join.' });
+      startGame(r, r.settings.count);
+      return json(res, 200, { ok: true });
+    }
+    if (p === '/api/settings') {
+      const r = hostRoom(b); if (!r) return json(res, 403, { error: 'Not allowed' });
+      applySettings(r, b);
+      return json(res, 200, r.settings);
+    }
+    if (p === '/api/skip') {
+      const r = hostRoom(b); if (!r) return json(res, 403, { error: 'Not allowed' });
+      if (r.state === 'question') reveal(r); else if (r.state === 'reveal') next(r);
+      return json(res, 200, { ok: true });
+    }
+    if (p === '/api/newgame') {
+      const r = hostRoom(b); if (!r) return json(res, 403, { error: 'Not allowed' });
+      clearTimeout(r.timer);
+      applySettings(r, b);
+      for (const [pid, x] of players(r)) { if (!x.res) delete r.players[pid]; else { x.score = 0; x.misses = 0; x.afk = false; x.choice = null; x.lastOk = false; x.lastPts = 0; } }
+      r.state = 'lobby'; r.questions = []; r.answers = {}; r.index = 0;
+      broadcastLobby(r);
+      return json(res, 200, { ok: true });
+    }
+    if (p === '/api/answer') {
+      const r = rooms[b.code]; const x = r && r.players[b.pid];
+      if (!x || r.state !== 'question') return json(res, 400, { error: 'Closed' });
+      if (r.answers[b.pid] || !Number.isInteger(b.choice) || b.choice < 0 || b.choice >= r.q.options.length) return json(res, 400, { error: 'Invalid' });
+      const ms = Date.now() - r.startAt;
+      if (ms > r.qTime * 1000 + 500) return json(res, 400, { error: 'Too late' });
+      r.answers[b.pid] = { choice: b.choice, ms }; x.choice = b.choice;
+      x.afk = false; x.misses = 0;
+      json(res, 200, { ok: true });
+      checkAllAnswered(r);
+      return;
+    }
+    return json(res, 404, { error: 'Unknown' });
   }
-  if (req.method === 'POST' && p === '/api/join') {
-    const { code, name } = await readBody(req);
-    const r = rooms[code];
-    const nm = String(name || '').trim().slice(0, 16);
-    if (!r) return json(res, 404, { error: 'Game not found. Check the code.' });
-    if (!nm) return json(res, 400, { error: 'Enter a name.' });
-    if (r.state !== 'lobby') return json(res, 400, { error: 'Game already started.' });
-    if (Object.values(r.players).some(x => x.name.toLowerCase() === nm.toLowerCase())) return json(res, 400, { error: 'Name taken. Pick another.' });
-    const pid = id();
-    r.players[pid] = { name: nm, score: 0, res: null, streak: 0 };
-    return json(res, 200, { pid });
-  }
-  if (req.method === 'POST' && p === '/api/start') {
-    const { code, hostKey } = await readBody(req);
-    const r = rooms[code];
-    if (!r || r.hostKey !== hostKey) return json(res, 403, { error: 'Not allowed' });
-    if (r.state !== 'lobby') return json(res, 400, { error: 'Already started' });
-    if (!Object.keys(r.players).length) return json(res, 400, { error: 'Wait for at least one player.' });
-    r.index = 0; startQuestion(r);
-    return json(res, 200, { ok: true });
-  }
-  if (req.method === 'POST' && p === '/api/skip') {
-    const { code, hostKey } = await readBody(req);
-    const r = rooms[code];
-    if (!r || r.hostKey !== hostKey) return json(res, 403, { error: 'Not allowed' });
-    if (r.state === 'question') reveal(r); else if (r.state === 'reveal') next(r);
-    return json(res, 200, { ok: true });
-  }
-  if (req.method === 'POST' && p === '/api/answer') {
-    const { code, pid, choice } = await readBody(req);
-    const r = rooms[code];
-    if (!r || !r.players[pid] || r.state !== 'question') return json(res, 400, { error: 'Closed' });
-    if (r.answers[pid] || !Number.isInteger(choice) || choice < 0 || choice > 3) return json(res, 400, { error: 'Invalid' });
-    const ms = Date.now() - r.startAt;
-    if (ms > QUESTION_TIME * 1000 + 500) return json(res, 400, { error: 'Too late' });
-    r.answers[pid] = { choice, ms };
-    const cnt = Object.keys(r.answers).length;
-    send(r.host, 'progress', { answered: cnt, players: Object.keys(r.players).length });
-    json(res, 200, { ok: true });
-    if (cnt >= Object.keys(r.players).length) setTimeout(() => reveal(r), 600);
-    return;
-  }
+
   if (req.method === 'GET' && p === '/api/events') {
-    const code = url.searchParams.get('code');
-    const r = rooms[code];
+    const r = rooms[url.searchParams.get('code')];
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive', 'X-Accel-Buffering': 'no' });
     if (!r) { send(res, 'gone', {}); return res.end(); }
-    const hb = setInterval(() => res.write(': ping\n\n'), 20000);
+    r.touched = Date.now();
+    const hb = setInterval(() => { try { res.write(': ping\n\n'); } catch (e) {} }, 20000);
     const pid = url.searchParams.get('pid');
     if (url.searchParams.get('hostKey') === r.hostKey) {
-      r.host = res; lobby(r);
+      r.host = res; syncTo(r, res, null);
       req.on('close', () => { clearInterval(hb); if (r.host === res) r.host = null; });
     } else if (r.players[pid]) {
-      r.players[pid].res = res; send(res, 'joined', { name: r.players[pid].name }); lobby(r);
-      req.on('close', () => { clearInterval(hb); if (r.players[pid] && r.players[pid].res === res) { r.players[pid].res = null; if (r.state === 'lobby') { delete r.players[pid]; lobby(r); } } });
+      const x = r.players[pid];
+      if (x.res && x.res !== res) { try { x.res.end(); } catch (e) {} }
+      x.res = res;
+      send(res, 'joined', { name: x.name });
+      syncTo(r, res, x);
+      if (r.state === 'lobby') broadcastLobby(r); else checkAllAnswered(r);
+      req.on('close', () => {
+        clearInterval(hb);
+        if (r.players[pid] && r.players[pid].res === res) {
+          r.players[pid].res = null;
+          if (r.state === 'lobby') broadcastLobby(r); else checkAllAnswered(r);
+        }
+      });
     } else { send(res, 'gone', {}); clearInterval(hb); return res.end(); }
     return;
   }
-  // static (works with files in /public or flat in the repo root)
+
   const name = p === '/' ? 'index.html' : p === '/host' ? 'host.html' : path.basename(p);
-  const ok = ['index.html', 'host.html', 'style.css'];
-  if (!ok.includes(name)) { res.writeHead(404); return res.end('Not found'); }
-  const candidates = [path.join(__dirname, 'public', name), path.join(__dirname, name)];
-  const found = candidates.find(f => fs.existsSync(f));
+  if (!['index.html', 'host.html', 'style.css'].includes(name)) { res.writeHead(404); return res.end('Not found'); }
+  const found = [path.join(__dirname, 'public', name), path.join(__dirname, name)].find(f => fs.existsSync(f));
   if (!found) { res.writeHead(404); return res.end('Not found: ' + name + ' is missing from your repository'); }
-  const ext = path.extname(found);
-  res.writeHead(200, { 'Content-Type': { '.html': 'text/html; charset=utf-8', '.css': 'text/css' }[ext] });
+  res.writeHead(200, { 'Content-Type': found.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/css' });
   fs.createReadStream(found).pipe(res);
 });
-setInterval(() => { for (const c in rooms) if (Date.now() - rooms[c].created > 6 * 3600e3) delete rooms[c]; }, 600000);
-server.listen(PORT, () => console.log('Listening on ' + PORT));
+
+setInterval(() => { for (const c in rooms) if (Date.now() - rooms[c].touched > 6 * 3600e3) { clearTimeout(rooms[c].timer); delete rooms[c]; } }, 600000).unref();
+if (require.main === module) server.listen(PORT, () => console.log('Listening on ' + PORT + ' with ' + DATA.length + ' phrasal verbs'));
+module.exports = { findBlank, buildQuestion, DATA, similar };

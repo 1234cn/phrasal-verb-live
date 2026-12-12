@@ -1,37 +1,56 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Host – Phrasal Verb Live</title><link rel="stylesheet" href="/style.css"></head><body>
 <div id="app"></div>
+<div class="settings" id="set" style="display:none">
+ Answer time <input id="at" type="number" min="5" max="120"> s · Reveal time <input id="rt" type="number" min="3" max="60"> s
+ <div class="small">Changes apply from the next question.</div>
+</div>
 <script>
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
-let code,hostKey;
-app.innerHTML=`<h1>Phrasal Verb Live – Host</h1><p>Number of questions</p><input id="n" type="number" value="15" min="3" max="58"><br><button id="mk">Create game</button>`;
-document.getElementById('mk').onclick=async()=>{
- const r=await post('/api/create',{count:document.getElementById('n').value});code=r.code;hostKey=r.hostKey;connect();};
+let code,hostKey,es,tick,settings={answerTime:20,revealTime:8,count:15};
+const boardHtml=b=>b.map((p,i)=>`<div class="row ${p.afk?'afk':''}"><span>${i+1}. ${esc(p.name)}${p.afk?' · AFK':''}${p.online?'':' · offline'}</span><b>${p.score}</b></div>`).join('');
+function start(){
+ app.innerHTML=`<h1>Phrasal Verb Live – Host</h1><button id="mk">Create game</button>`;
+ document.getElementById('mk').onclick=async()=>{const r=await post('/api/create',{});code=r.code;hostKey=r.hostKey;sessionStorage.setItem('pvhost',JSON.stringify({code,hostKey}));connect();};
+}
+function syncSettings(s){settings=s;const set=document.getElementById('set');set.style.display='block';
+ if(document.activeElement.id!=='at')document.getElementById('at').value=s.answerTime;
+ if(document.activeElement.id!=='rt')document.getElementById('rt').value=s.revealTime;}
+['at','rt'].forEach(i=>document.getElementById(i).onchange=async()=>{
+ const r=await post('/api/settings',{code,hostKey,answerTime:document.getElementById('at').value,revealTime:document.getElementById('rt').value});if(!r.error)syncSettings(r);});
+function timerBar(sec,left){const b=document.getElementById('b');if(!b)return;b.style.transition='none';b.style.width=(100*left/sec)+'%';setTimeout(()=>{b.style.transition=`width ${left}s linear`;b.style.width='0%'},50);}
 function connect(){
  const link=`${location.origin}/?code=${code}`;
- const es=new EventSource(`/api/events?code=${code}&hostKey=${hostKey}`);
- let tick;
+ es=new EventSource(`/api/events?code=${code}&hostKey=${hostKey}`);
+ es.addEventListener('gone',()=>{es.close();sessionStorage.removeItem('pvhost');start();});
  es.addEventListener('lobby',e=>{
-  const d=JSON.parse(e.data);
-  app.innerHTML=`<h1>Join at</h1><div class="card"><b style="word-break:break-all">${esc(link)}</b><div class="small">or open ${esc(location.origin)} and enter code</div><div class="code">${code}</div></div><div class="chips">${d.players.map(p=>`<span>${esc(p)}</span>`).join('')||'Waiting for players…'}</div><p>${d.players.length} player(s) · ${d.total} questions</p><button id="st">Start game</button><p id="er" class="bad"></p>`;
-  document.getElementById('st').onclick=async()=>{const r=await post('/api/start',{code,hostKey});if(r.error)document.getElementById('er').textContent=r.error;};
+  const d=JSON.parse(e.data);clearInterval(tick);syncSettings(d.settings);
+  app.innerHTML=`<h1>Join at</h1><div class="card"><b style="word-break:break-all">${esc(link)}</b><div class="small">or open ${esc(location.origin)} and enter the code</div><div class="code">${code}</div></div><div class="chips">${d.players.map(p=>`<span>${esc(p)}</span>`).join('')||'Waiting for players…'}</div><p>${d.players.length} player(s) online · Questions: <input id="cnt" type="number" min="3" max="50" value="${d.settings.count}" style="width:80px"></p><button id="st">Start game</button><p id="er" class="bad"></p>`;
+  document.getElementById('st').onclick=async()=>{const r=await post('/api/start',{code,hostKey,count:document.getElementById('cnt').value});if(r.error)document.getElementById('er').textContent=r.error;};
  });
  es.addEventListener('question',e=>{
-  const d=JSON.parse(e.data);let t=d.time;clearInterval(tick);
-  app.innerHTML=`<div class="small">Question ${d.n}/${d.total}</div><h1 id="t">${t}</h1><div class="card q">${esc(d.text)}</div><div class="opts">${d.options.map((o,i)=>`<div class="opt o${i} card" style="color:#fff;display:flex;align-items:center;justify-content:center">${esc(o)}</div>`).join('')}</div><p id="p">0 / ${d.players} answered</p><button id="sk">Skip</button>`;
+  const d=JSON.parse(e.data);let t=Math.ceil(d.left);clearInterval(tick);
+  const prompt=d.kind==='sentence'?`Fill the blank (any tense):<div class="q">${esc(d.text)}</div>`:`Which phrasal verb means:<div class="q">${esc(d.meaning)}</div>`;
+  app.innerHTML=`<div class="small">Question ${d.n}/${d.total}</div><div class="bar"><i id="b"></i></div><h1 id="t">${t}</h1><div class="card">${prompt}</div><div class="opts">${d.options.map((o,i)=>`<div class="opt o${i}">${esc(o)}</div>`).join('')}</div><p id="p">${d.answered} / ${d.active} answered</p><button id="sk" class="sec">Skip to answer</button>`;
+  timerBar(d.time,d.left);
   tick=setInterval(()=>{t--;const el=document.getElementById('t');if(el)el.textContent=Math.max(t,0);},1000);
   document.getElementById('sk').onclick=()=>post('/api/skip',{code,hostKey});
  });
- es.addEventListener('progress',e=>{const d=JSON.parse(e.data),p=document.getElementById('p');if(p)p.textContent=`${d.answered} / ${d.players} answered`;});
+ es.addEventListener('progress',e=>{const d=JSON.parse(e.data),p=document.getElementById('p');if(p)p.textContent=`${d.answered} / ${d.active} answered`;});
  es.addEventListener('reveal',e=>{
-  const d=JSON.parse(e.data);clearInterval(tick);
-  app.innerHTML=`<div class="card"><h1 class="good">${esc(d.sentence)}</h1><div>${esc(d.meaning)}</div><div class="small">Answers: ${d.counts.join(' / ')}</div></div><div class="card"><b>Top 5</b>${d.board.map((p,i)=>`<div class="row"><span>${i+1}. ${esc(p.name)}</span><b>${p.score}</b></div>`).join('')}</div><button id="sk">${d.last?'Show final':'Next now'}</button>`;
+  const d=JSON.parse(e.data);clearInterval(tick);let t=Math.ceil(d.left);
+  const head=d.kind==='sentence'?`<div class="q">${esc(d.sentence.before)}<mark>${esc(d.sentence.hit)}</mark>${esc(d.sentence.after)}</div>`:`<div class="q">${esc(d.meaning)}</div>`;
+  app.innerHTML=`<div class="card">${head}</div><div class="opts">${d.options.map((o,i)=>`<div class="opt o${i} ${o.correct?'correct':'wrong'}"><b>${esc(o.verb)}</b><small>${o.meanings.map(esc).join(' · ')}</small><small>${o.count} chose this</small></div>`).join('')}</div><div class="card"><b>Top 5</b>${boardHtml(d.top)}</div><button id="sk">${d.last?'Show final results':'Next now'} (<span id="t">${t}</span>)</button>`;
+  tick=setInterval(()=>{t--;const el=document.getElementById('t');if(el)el.textContent=Math.max(t,0);},1000);
   document.getElementById('sk').onclick=()=>post('/api/skip',{code,hostKey});
  });
  es.addEventListener('end',e=>{
-  const d=JSON.parse(e.data);es.close();
-  app.innerHTML=`<h1>Final results 🏆</h1><div class="card">${d.board.map((p,i)=>`<div class="row"><span>${i+1}. ${esc(p.name)}</span><b>${p.score}</b></div>`).join('')}</div><button onclick="location.reload()">New game</button>`;
+  const d=JSON.parse(e.data);clearInterval(tick);
+  app.innerHTML=`<h1>Final results 🏆</h1><div class="card">${boardHtml(d.board)}</div><p>Same code <b>${code}</b> · players stay connected</p><button id="ng">New game (same code)</button>`;
+  document.getElementById('ng').onclick=()=>post('/api/newgame',{code,hostKey});
  });
 }
+const sv=JSON.parse(sessionStorage.getItem('pvhost')||'null');
+if(sv){code=sv.code;hostKey=sv.hostKey;connect();}else start();
 </script></body></html>
