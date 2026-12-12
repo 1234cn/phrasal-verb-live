@@ -150,16 +150,16 @@ const server = http.createServer(async (req, res) => {
     } else { send(res, 'gone', {}); clearInterval(hb); return res.end(); }
     return;
   }
-  // static
-  let file = p === '/' ? '/index.html' : p === '/host' ? '/host.html' : p;
-  const full = path.join(__dirname, 'public', path.normalize(file).replace(/^(\.\.[\/\\])+/, ''));
-  if (!full.startsWith(path.join(__dirname, 'public'))) { res.writeHead(403); return res.end(); }
-  fs.readFile(full, (err, data) => {
-    if (err) { res.writeHead(404); return res.end('Not found'); }
-    const ext = path.extname(full);
-    res.writeHead(200, { 'Content-Type': { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript' }[ext] || 'application/octet-stream' });
-    res.end(data);
-  });
+  // static (works with files in /public or flat in the repo root)
+  const name = p === '/' ? 'index.html' : p === '/host' ? 'host.html' : path.basename(p);
+  const ok = ['index.html', 'host.html', 'style.css'];
+  if (!ok.includes(name)) { res.writeHead(404); return res.end('Not found'); }
+  const candidates = [path.join(__dirname, 'public', name), path.join(__dirname, name)];
+  const found = candidates.find(f => fs.existsSync(f));
+  if (!found) { res.writeHead(404); return res.end('Not found: ' + name + ' is missing from your repository'); }
+  const ext = path.extname(found);
+  res.writeHead(200, { 'Content-Type': { '.html': 'text/html; charset=utf-8', '.css': 'text/css' }[ext] });
+  fs.createReadStream(found).pipe(res);
 });
 setInterval(() => { for (const c in rooms) if (Date.now() - rooms[c].created > 6 * 3600e3) delete rooms[c]; }, 600000);
 server.listen(PORT, () => console.log('Listening on ' + PORT));
