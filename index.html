@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phrasal Verb Live</title><link rel="stylesheet" href="/style.css"></head><body>
 <div id="app"></div>
+<script src="/music.js"></script>
 <script>
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -8,6 +9,9 @@ let code=params.get('code')||'',pid=null,es=null,answered=false;
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
 const boardHtml=(b,me)=>b.map((p,i)=>`<div class="row ${p.afk?'afk':''}"><span>${i+1}. ${esc(p.name)}${p.name===me?' (you)':''}${p.afk?' · AFK':''}</span><b>${p.score}</b></div>`).join('');
 let myName='';
+let flashT=null;
+function clearFlash(){clearTimeout(flashT);document.body.classList.remove('flash');}
+function flashAfter(time,left){clearFlash();flashT=setTimeout(()=>document.body.classList.add('flash'),Math.max(0,left-0.2*time)*1000);}
 function joinScreen(err){
  app.innerHTML=`<h1>Phrasal Verb Live</h1><div><input id="c" placeholder="Game code" inputmode="numeric" maxlength="6" value="${esc(code)}"><br><input id="n" placeholder="Your name" maxlength="16" value="${esc(myName)}"><br><button id="go">Join</button><p class="bad">${err?esc(err):''}</p></div>`;
  document.getElementById('go').onclick=async()=>{
@@ -25,13 +29,13 @@ function connect(){
  if(es)es.close();
  es=new EventSource(`/api/events?code=${code}&pid=${pid}`);
  es.addEventListener('gone',()=>{es.close();sessionStorage.removeItem('pv');joinScreen('Game ended or not found. Rejoin with your name to continue.')});
- es.addEventListener('lobby',e=>{const d=JSON.parse(e.data);
+ es.addEventListener('lobby',e=>{const d=JSON.parse(e.data);clearFlash();
   app.innerHTML=`<h1>You're in, ${esc(myName)}!</h1><p>Waiting for the host to start…</p><div class="chips">${d.players.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`;});
  es.addEventListener('question',e=>{
   const d=JSON.parse(e.data);answered=d.picked!==null&&d.picked!==undefined;
-  const prompt=d.kind==='sentence'?`Fill the blank (any tense):<div class="q">${esc(d.text)}</div>`:`Which phrasal verb means:<div class="q">${esc(d.meaning)}</div>`;
-  app.innerHTML=`<div class="small">Question ${d.n}/${d.total}</div><div class="bar"><i id="b"></i></div>${d.afk?'<div class="banner">You were marked AFK. Tap an answer to rejoin.</div>':''}<div class="card">${prompt}</div><div class="opts">${d.options.map((o,i)=>`<button class="opt o${i} ${answered&&d.picked!==i?'dim':''}" data-i="${i}" ${answered?'disabled':''}>${esc(o)}</button>`).join('')}</div><div id="st" class="small">${answered?'Answer locked in!':''}</div>`;
-  timerBar(d.time,d.left);
+  const prompt=d.kind==='sentence'?`Which one fits the blank?<div class="q">${esc(d.text)}</div>`:`Which phrasal verb means:<div class="q">${esc(d.meaning)}</div>`;
+  app.innerHTML=`<div class="small">Question ${d.n}/${d.total} · <span id="pg">${d.answered} / ${Math.max(d.active,d.answered)} answered</span></div><div class="bar"><i id="b"></i></div>${d.afk?'<div class="banner">You were marked AFK. Tap an answer to rejoin.</div>':''}<div class="card">${prompt}</div><div class="opts">${d.options.map((o,i)=>`<button class="opt o${i} ${answered&&d.picked!==i?'dim':''}" data-i="${i}" ${answered?'disabled':''}>${esc(o)}</button>`).join('')}</div><div id="st" class="small">${answered?'Answer locked in!':''}</div>`;
+  timerBar(d.time,d.left);flashAfter(d.time,d.left);
   document.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{
    if(answered)return;answered=true;
    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('dim')});
@@ -39,14 +43,15 @@ function connect(){
    const r=await post('/api/answer',{code,pid,choice:+b.dataset.i});
    if(r.error)document.getElementById('st').textContent='Too late!';});
  });
+ es.addEventListener('progress',e=>{const d=JSON.parse(e.data),x=document.getElementById('pg');if(x)x.textContent=`${d.answered} / ${Math.max(d.active,d.answered)} answered`;});
  es.addEventListener('reveal',e=>{
-  const d=JSON.parse(e.data),y=d.you||{};
+  clearFlash();const d=JSON.parse(e.data),y=d.you||{};
   const msg=y.choice===null||y.choice===undefined?'<h2 class="bad">Time\'s up!</h2>':y.ok?`<h2 class="good">Correct! +${y.pts}</h2>`:'<h2 class="bad">Not quite</h2>';
   const head=d.kind==='sentence'?`<div class="q">${esc(d.sentence.before)}<mark>${esc(d.sentence.hit)}</mark>${esc(d.sentence.after)}</div>`:`<div class="q">${esc(d.meaning)}</div>`;
   app.innerHTML=`<div class="card">${msg}${head}<div>Score <b>${d.score}</b> · Rank <b>#${d.rank}</b> of ${d.of}</div></div>${d.afk?'<div class="banner">You are marked AFK. Answer the next question to rejoin.</div>':''}<div class="opts">${d.options.map((o,i)=>`<div class="opt o${i} ${o.correct?'correct':'wrong'} ${y.choice===i?'mine':''}"><b>${esc(o.verb)}</b><small>${o.meanings.map(esc).join(' · ')}</small></div>`).join('')}</div><div class="card"><b>Top 5</b>${boardHtml(d.top,myName)}</div><div class="small">${d.last?'Final results next…':'Next question coming…'}</div>`;
  });
  es.addEventListener('end',e=>{
-  const d=JSON.parse(e.data);
+  clearFlash();const d=JSON.parse(e.data);
   app.innerHTML=`<h1>Final results 🏆</h1><div class="card">${boardHtml(d.board,myName)}</div><p class="small">Waiting for the host to start a new game…</p>`;
  });
 }

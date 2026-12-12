@@ -11,6 +11,11 @@ let DATA;
 try { DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'phrasal_verbs.json'), 'utf8')); }
 catch (e) { console.error('Cannot read phrasal_verbs.json: ' + e.message); process.exit(1); }
 
+DATA.forEach(e => {                          // tidy odd verb labels such as "get through (with)" or "die off/out"
+  e.verb = e.verb.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (e.verb.includes('/')) { const alt = e.verb.split('/'); e.verb = alt[0]; e.meaning += ' (also: ' + alt.slice(1).join(', ') + ')'; }
+});
+
 const byVerb = new Map();
 DATA.forEach((e, i) => { if (!byVerb.has(e.verb)) byVerb.set(e.verb, []); byVerb.get(e.verb).push(i); });
 
@@ -31,16 +36,60 @@ function similar(a, b) {
 const related = (a, b) => a === b || a.startsWith(b + ' ') || b.startsWith(a + ' ');
 
 // ---------- blank-finding for sentence questions ----------
-const IRR = { be: ['am','is','are','was','were','been','being'], bear: ['bore','borne'], blow: ['blew','blown'], break: ['broke','broken'], bring: ['brought'], burn: ['burnt'], buy: ['bought'], catch: ['caught'], come: ['came'], do: ['did','done','does'], draw: ['drew','drawn'], drive: ['drove','driven'], eat: ['ate','eaten'], fall: ['fell','fallen'], feel: ['felt'], find: ['found'], get: ['got','gotten'], give: ['gave','given'], go: ['went','gone','goes'], grow: ['grew','grown'], hang: ['hung'], have: ['had','has'], hear: ['heard'], hold: ['held'], keep: ['kept'], lay: ['laid'], leave: ['left'], lie: ['lay','lain','lying'], light: ['lit'], make: ['made'], pay: ['paid'], ring: ['rang','rung'], run: ['ran'], see: ['saw','seen'], sell: ['sold'], show: ['shown'], spell: ['spelt'], stand: ['stood'], stick: ['stuck'], take: ['took','taken'], tear: ['tore','torn'], tell: ['told'], think: ['thought'], throw: ['threw','thrown'], wake: ['woke','woken'], wear: ['wore','worn'], wind: ['wound'], write: ['wrote','written'], pull: [], put: [], cut: [], let: [], set: [], shut: [], hit: [], read: [] };
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-function forms(w) {
-  const s = new Set([w, w + 's', w + 'es', w + 'ed', w + 'd', w + 'ing']);
-  (IRR[w] || []).forEach(x => s.add(x));
-  if (w.endsWith('e')) s.add(w.slice(0, -1) + 'ing');
-  if (w.endsWith('y')) { s.add(w.slice(0, -1) + 'ies'); s.add(w.slice(0, -1) + 'ied'); }
-  const l = w[w.length - 1]; s.add(w + l + 'ed'); s.add(w + l + 'ing');
-  return [...s];
+
+// ---------- verb inflection (so answer options match the tense of the blank) ----------
+const IR = {
+  bear: [['bore'], ['borne']], blow: [['blew'], ['blown']], break: [['broke'], ['broken']], bring: [['brought'], ['brought']],
+  burn: [['burned', 'burnt'], ['burned', 'burnt']], buy: [['bought'], ['bought']], catch: [['caught'], ['caught']], come: [['came'], ['come']],
+  do: [['did'], ['done']], draw: [['drew'], ['drawn']], drive: [['drove'], ['driven']], eat: [['ate'], ['eaten']], fall: [['fell'], ['fallen']],
+  feel: [['felt'], ['felt']], find: [['found'], ['found']], get: [['got'], ['gotten', 'got']], give: [['gave'], ['given']], go: [['went'], ['gone']],
+  grow: [['grew'], ['grown']], hang: [['hung', 'hanged'], ['hung', 'hanged']], have: [['had'], ['had']], hear: [['heard'], ['heard']],
+  hit: [['hit'], ['hit']], hold: [['held'], ['held']], keep: [['kept'], ['kept']], lay: [['laid'], ['laid']], leave: [['left'], ['left']],
+  let: [['let'], ['let']], lie: [['lay'], ['lain']], light: [['lit', 'lighted'], ['lit', 'lighted']], make: [['made'], ['made']], pay: [['paid'], ['paid']],
+  put: [['put'], ['put']], read: [['read'], ['read']], ring: [['rang'], ['rung']], run: [['ran'], ['run']], see: [['saw'], ['seen']], sell: [['sold'], ['sold']],
+  set: [['set'], ['set']], show: [['showed'], ['shown', 'showed']], shut: [['shut'], ['shut']], spell: [['spelled', 'spelt'], ['spelled', 'spelt']],
+  stand: [['stood'], ['stood']], stick: [['stuck'], ['stuck']], take: [['took'], ['taken']], tear: [['tore'], ['torn']], tell: [['told'], ['told']],
+  think: [['thought'], ['thought']], throw: [['threw'], ['thrown']], wake: [['woke'], ['woken']], wear: [['wore'], ['worn']], wind: [['wound'], ['wound']],
+  write: [['wrote'], ['written']], cut: [['cut'], ['cut']]
+};
+const DOUBLE = new Set(['occur', 'nod', 'chop', 'pan', 'drop']);
+const dbl = w => DOUBLE.has(w) || ((w.match(/[aeiou]+/g) || []).length === 1 && /[^aeiou][aeiou][^aeiouwxy]$/.test(w));
+const regPast = w => w.endsWith('e') ? w + 'd' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ied' : dbl(w) ? w + w.slice(-1) + 'ed' : w + 'ed';
+const ingForm = w => w.endsWith('ie') ? w.slice(0, -2) + 'ying' : /[^eoy]e$/.test(w) ? w.slice(0, -1) + 'ing' : dbl(w) ? w + w.slice(-1) + 'ing' : w + 'ing';
+const thirdForm = w => w === 'have' ? 'has' : /(s|x|z|ch|sh|o)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's';
+const LABELS = ['base', 's', 'ing', 'past', 'pp'];
+function formList(w, label) {
+  const ir = IR[w];
+  if (label === 'base') return [w];
+  if (label === 's') return [thirdForm(w)];
+  if (label === 'ing') return [ingForm(w)];
+  if (label === 'past') return ir ? ir[0].concat([regPast(w)]) : [regPast(w)];
+  return ir ? ir[1].concat([regPast(w)]) : [regPast(w)];
 }
+const inflect = (w, label) => formList(w, label)[0];
+const forms = w => [...new Set(LABELS.flatMap(l => formList(w, l)))];
+const AUX = new Set(['has', 'have', 'had', 'having', 'been', 'be', 'being', 'was', 'were', 'is', 'are', 'am', 'get', 'gets', 'got', 'getting']);
+const BASE_CTX = new Set(['to', 'will', 'would', 'can', 'could', 'should', 'must', 'may', 'might', 'shall', 'not', 'do', 'does', 'did', 'dont', 'doesnt', 'didnt', 'wont', 'cant', 'couldnt', 'wouldnt', 'shouldnt', 'lets', 'please', 'i', 'we', 'they', 'you', 'and', 'or']);
+function detectForm(hitFirst, w, prev) {
+  const h = hitFirst.toLowerCase();
+  const c = LABELS.filter(l => formList(w, l).includes(h));
+  if (!c.length) return null;
+  if (c.length === 1) return c[0];
+  if (AUX.has(prev) && c.includes('pp')) return 'pp';
+  if (c.includes('base')) return (c.includes('past') && prev !== '' && !BASE_CTX.has(prev)) ? 'past' : 'base';
+  if (c.includes('past')) return 'past';
+  return c[0];
+}
+function matchOption(verb, label, hit) {
+  const words = verb.split(' ');
+  words[0] = inflect(words[0], label);
+  let out = words.join(' ');
+  if (/^[A-Z]/.test(hit)) out = out[0].toUpperCase() + out.slice(1);
+  return out;
+}
+
+// ---------- blank-finding for sentence questions ----------
 function findBlank(e) {
   const words = e.verb.split(' ');
   const re = new RegExp("(^|[^A-Za-z'])(" + forms(words[0]).map(esc).join('|') + ')((?:\\s+' + words.slice(1).map(esc).join(')(?:\\s+') + '))(?![A-Za-z])', 'i');
@@ -68,13 +117,20 @@ function pickDistractors(e, n) {
 
 function buildQuestion(idx) {
   const e = DATA[idx];
-  const blank = findBlank(e);
+  let blank = findBlank(e), label = null;
+  if (blank) {
+    const pm = /([A-Za-z']+)\W*$/.exec(blank.before);
+    const prev = pm ? pm[1].toLowerCase().replace(/'/g, '') : '';
+    label = detectForm(blank.hit.split(/\s+/)[0], e.verb.split(' ')[0], prev);
+    if (!label) blank = null;
+  }
   const kind = blank && crypto.randomInt(2) === 0 ? 'sentence' : 'meaning';
   const verbs = shuffle([e.verb, ...pickDistractors(e, 3)]);
   const meaningsOf = v => v === e.verb ? [e.meaning] : byVerb.get(v).map(j => DATA[j].meaning).filter((m, i, a) => a.indexOf(m) === i).slice(0, 3);
+  const shown = kind === 'sentence' ? verbs.map(v => v === e.verb ? blank.hit : matchOption(v, label, blank.hit)) : verbs;
   return {
     kind, idx, meaning: e.meaning, sentence: kind === 'sentence' ? blank : null,
-    options: verbs, correct: verbs.indexOf(e.verb), optMeanings: verbs.map(meaningsOf)
+    options: shown, correct: verbs.indexOf(e.verb), optMeanings: verbs.map(meaningsOf)
   };
 }
 
@@ -191,7 +247,8 @@ function checkAllAnswered(r) {
   if (r.state !== 'question') return;
   const act = players(r).filter(([, p]) => isActive(p));
   const done = Object.keys(r.answers).length;
-  send(r.host, 'progress', { answered: done, active: act.length });
+  const prog = { answered: done, active: act.length };
+  send(r.host, 'progress', prog); players(r).forEach(([, p]) => send(p.res, 'progress', prog));
   if (act.length && act.every(([pid]) => r.answers[pid])) { clearTimeout(r.timer); r.timer = setTimeout(() => reveal(r), 600); }
 }
 
@@ -288,6 +345,8 @@ const server = http.createServer(async (req, res) => {
     return json(res, 404, { error: 'Unknown' });
   }
 
+  if (req.method === 'GET' && p === '/api/time') return json(res, 200, { t: Date.now() });
+
   if (req.method === 'GET' && p === '/api/events') {
     const r = rooms[url.searchParams.get('code')];
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive', 'X-Accel-Buffering': 'no' });
@@ -317,13 +376,14 @@ const server = http.createServer(async (req, res) => {
   }
 
   const name = p === '/' ? 'index.html' : p === '/host' ? 'host.html' : path.basename(p);
-  if (!['index.html', 'host.html', 'style.css'].includes(name)) { res.writeHead(404); return res.end('Not found'); }
+  const TYPES = { 'index.html': 'text/html; charset=utf-8', 'host.html': 'text/html; charset=utf-8', 'style.css': 'text/css', 'music.js': 'text/javascript' };
+  if (!TYPES[name]) { res.writeHead(404); return res.end('Not found'); }
   const found = [path.join(__dirname, 'public', name), path.join(__dirname, name)].find(f => fs.existsSync(f));
   if (!found) { res.writeHead(404); return res.end('Not found: ' + name + ' is missing from your repository'); }
-  res.writeHead(200, { 'Content-Type': found.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/css' });
+  res.writeHead(200, { 'Content-Type': TYPES[name] });
   fs.createReadStream(found).pipe(res);
 });
 
 setInterval(() => { for (const c in rooms) if (Date.now() - rooms[c].touched > 6 * 3600e3) { clearTimeout(rooms[c].timer); delete rooms[c]; } }, 600000).unref();
 if (require.main === module) server.listen(PORT, () => console.log('Listening on ' + PORT + ' with ' + DATA.length + ' phrasal verbs'));
-module.exports = { findBlank, buildQuestion, DATA, similar };
+module.exports = { findBlank, buildQuestion, DATA, similar, detectForm, matchOption, inflect };
