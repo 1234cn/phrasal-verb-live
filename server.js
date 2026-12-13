@@ -189,7 +189,7 @@ function revealPayload(r, p) {
   }
   return d;
 }
-const endPayload = r => ({ board: board(r).slice(0, 50) });
+const endPayload = (r, p) => ({ board: board(r).slice(0, 50), review: p ? p.review || [] : undefined });
 
 function syncTo(r, res, p) {
   if (r.state === 'lobby') send(res, 'lobby', lobbyPayload(r));
@@ -204,7 +204,7 @@ function syncTo(r, res, p) {
       else if (rc.wrong && rc.penaltyUntil > Date.now()) send(res, 'rw', rwPayload(p));
     }
   }
-  else if (r.state === 'end') send(res, r.mode === 'race' ? 'rend' : 'end', r.mode === 'race' ? rendPayload(r) : endPayload(r));
+  else if (r.state === 'end') send(res, r.mode === 'race' ? 'rend' : 'end', r.mode === 'race' ? rendPayload(r, p) : endPayload(r, p));
 }
 
 function startQuestion(r) {
@@ -227,13 +227,14 @@ function reveal(r) {
     p.lastOk = false; p.lastPts = 0;
     if (a) {
       r.counts[a.choice]++; p.misses = 0; p.afk = false;
+      if (a.choice !== r.q.correct) addReview(p, r.q, a.choice);
       if (a.choice === r.q.correct) {
         p.lastOk = true;
         p.lastPts = Math.round(500 + 500 * Math.max(0, 1 - a.ms / (r.qTime * 1000)));
         p.score += p.lastPts;
       }
     } else {
-      p.misses++;
+      p.misses++; addReview(p, r.q, null);
       if (p.misses > MAX_MISSES) p.afk = true;
     }
   });
@@ -246,7 +247,7 @@ function next(r) {
   clearTimeout(r.timer);
   if (r.index + 1 >= r.questions.length) {
     r.state = 'end';
-    send(r.host, 'end', endPayload(r)); players(r).forEach(([, p]) => send(p.res, 'end', endPayload(r)));
+    send(r.host, 'end', endPayload(r)); players(r).forEach(([, p]) => send(p.res, 'end', endPayload(r, p)));
     return;
   }
   r.index++; startQuestion(r);
@@ -266,11 +267,26 @@ function startGame(r, count) {
   r.settings.count = clamp('count', count, r.settings.count);
   const ids = pickEntries(r, r.settings.count);
   r.mode = 'classic';
+  players(r).forEach(([, p]) => { p.review = []; });
   r.questions = ids.map(buildQuestion);
   r.index = 0;
   startQuestion(r);
 }
 
+
+// ---------- review (what each player got wrong) + practice ----------
+function addReview(p, q, picked) {             // picked = index into q.options, or null when unanswered
+  if (!p.review) p.review = [];
+  const it = p.review.find(x => x.key === q.idx);
+  const pk = picked === null ? null : q.options[picked], pm = picked === null ? [] : q.optMeanings[picked];
+  if (it) { it.times++; if (pk) { it.picked = pk; it.pickedMeanings = pm; } return; }
+  p.review.push({ key: q.idx, kind: q.kind, meaning: q.meaning, sentence: q.sentence, answer: q.options[q.correct], example: DATA[q.idx].example, picked: pk, pickedMeanings: pm, times: 1 });
+}
+function pickPractice(x) {
+  if (!x.pSeen || x.pSeen.size >= DATA.length - 1) x.pSeen = new Set();
+  let i; do { i = crypto.randomInt(DATA.length); } while (x.pSeen.has(i));
+  x.pSeen.add(i); return i;
+}
 
 // ---------- race mode ----------
 const ICONS = ['🚗', '🏎️', '🚀', '🛵', '🚲', '🐢', '🐇', '🦄', '🐎', '🛸', '🦊', '🐸', '🐼', '🦁', '🐙', '🐧', '🦖', '🚁', '⛵', '🛴', '🚜', '🐌', '🦆', '🐝'];
@@ -316,7 +332,7 @@ function raceAnswer(r, p, choice) {
     rc.timer = setTimeout(() => serveRace(r, p), 450);
     return { ok: true, correct: true };
   }
-  rc.penalties++;
+  rc.penalties++; addReview(p, q, perm[choice]);
   rc.queue.splice(Math.min(rc.queue.length, 2 + crypto.randomInt(3)), 0, qi);   // the missed question comes back later
   const ms = r.settings.penalty * 1000;
   rc.penaltyUntil = Date.now() + ms;
@@ -331,12 +347,12 @@ function raceRanking(r) {
     .sort((a, b) => (a.place && b.place) ? a.place - b.place : a.place ? -1 : b.place ? 1 : b.correct - a.correct || a.lastAt - b.lastAt)
     .map((x, i) => ({ name: x.name, icon: x.icon, correct: x.correct, place: x.place, time: x.time, rank: i + 1 }));
 }
-const rendPayload = r => ({ total: raceTotal(r), ranking: r.raceRanking || raceRanking(r) });
+const rendPayload = (r, p) => ({ total: raceTotal(r), ranking: r.raceRanking || raceRanking(r), review: p ? p.review || [] : undefined });
 function endRace(r) {
   if (r.state !== 'race') return;
   players(r).forEach(([, p]) => { if (p.race) clearTimeout(p.race.timer); });
   r.raceRanking = raceRanking(r); r.state = 'end';
-  const d = rendPayload(r); send(r.host, 'rend', d); players(r).forEach(([, p]) => send(p.res, 'rend', d));
+  send(r.host, 'rend', rendPayload(r)); players(r).forEach(([, p]) => send(p.res, 'rend', rendPayload(r, p)));
 }
 function checkRaceEnd(r) {
   if (r.state !== 'race') return;
@@ -348,7 +364,7 @@ function startRace(r, count) {
   r.settings.count = clamp('count', count, r.settings.count);
   r.questions = pickEntries(r, r.settings.count).map(buildQuestion);
   r.mode = 'race'; r.state = 'race'; r.raceStart = Date.now(); r.finishCount = 0; r.raceRanking = null;
-  players(r).forEach(([, p]) => initRacer(r, p));
+  players(r).forEach(([, p]) => { p.review = []; initRacer(r, p); });
   broadcastRp(r);
   players(r).forEach(([, p]) => serveRace(r, p));
 }
@@ -393,7 +409,7 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, { pid, resumed: true, name: x.name });
       }
       const pid = id();
-      r.players[pid] = { name: nm, score: 0, res: null, misses: 0, afk: false, choice: null, lastOk: false, lastPts: 0, icon: pickIcon(r), race: null };
+      r.players[pid] = { name: nm, score: 0, res: null, misses: 0, afk: false, choice: null, lastOk: false, lastPts: 0, icon: pickIcon(r), race: null, review: [], pSeen: null };
       if (r.state === 'race') { initRacer(r, r.players[pid]); serveRace(r, r.players[pid]); }
       return json(res, 200, { pid, resumed: false, name: nm });
     }
@@ -420,10 +436,17 @@ const server = http.createServer(async (req, res) => {
       const r = hostRoom(b); if (!r) return json(res, 403, { error: 'Not allowed' });
       clearTimeout(r.timer);
       applySettings(r, b);
-      for (const [pid, x] of players(r)) { if (x.race) clearTimeout(x.race.timer); x.race = null; if (!x.res) delete r.players[pid]; else { x.score = 0; x.misses = 0; x.afk = false; x.choice = null; x.lastOk = false; x.lastPts = 0; } }
+      for (const [pid, x] of players(r)) { if (x.race) clearTimeout(x.race.timer); x.race = null; x.review = []; if (!x.res) delete r.players[pid]; else { x.score = 0; x.misses = 0; x.afk = false; x.choice = null; x.lastOk = false; x.lastPts = 0; } }
       r.state = 'lobby'; r.questions = []; r.answers = {}; r.index = 0; r.raceRanking = null;
       broadcastLobby(r);
       return json(res, 200, { ok: true });
+    }
+    if (p === '/api/practice') {
+      const r = rooms[b.code]; const x = r && r.players[b.pid];
+      if (!x) return json(res, 400, { error: 'Closed' });
+      const idx = pickPractice(x), q = buildQuestion(idx);
+      return json(res, 200, { kind: q.kind, meaning: q.meaning, sentence: q.sentence, text: q.kind === 'sentence' ? q.sentence.before + '___' + q.sentence.after : null,
+        options: q.options, correct: q.correct, optMeanings: q.optMeanings, example: DATA[idx].example });
     }
     if (p === '/api/endrace') {
       const r = hostRoom(b); if (!r) return json(res, 403, { error: 'Not allowed' });

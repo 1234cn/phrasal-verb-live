@@ -41,9 +41,15 @@ body.flash::before,body.flash::after{content:'';position:fixed;top:0;bottom:0;wi
 body.flash::before{left:0;background:linear-gradient(90deg,rgba(255,40,60,.9),transparent)}
 body.flash::after{right:0;background:linear-gradient(270deg,rgba(255,40,60,.9),transparent)}
 @keyframes fl{from{opacity:.1}to{opacity:1}}
-.lane{position:relative;width:100%;height:clamp(96px,19vh,190px);background:#0004;border-radius:14px;margin-bottom:6px;overflow:hidden}
+.lane{font-size:clamp(.9rem,2.4vh,1.5rem);position:relative;width:100%;height:clamp(96px,19vh,190px);background:#0004;border-radius:14px;margin-bottom:6px;overflow:hidden}
 .lane .fin{position:absolute;right:.4em;top:50%;transform:translateY(-50%);font-size:clamp(1.4rem,4vh,2.6rem);opacity:.8}
-.ric{position:absolute;width:4.2em;height:33%;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:left .7s ease;font-size:clamp(.9rem,2.4vh,1.5rem);line-height:1}
+.ric{position:absolute;width:4.2em;height:33%;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:left .7s ease;font-size:1em;line-height:1}
 .ric span{font-size:1.6em}.ric small{font-size:.6em;white-space:nowrap}
 .ric.me{background:#ffd60255;border-radius:10px;outline:2px solid #ffd602}.ric.off{opacity:.4}
 .mode{display:flex;gap:8px;justify-content:center;margin:6px 0}.mode label{background:#fff2;padding:.5em 1em;border-radius:12px;cursor:pointer}
+.ans{color:#b00020;background:#ffd602;border-radius:6px;padding:0 .25em;font-weight:900}
+.lane .line{position:absolute;left:2.1em;right:2.1em;top:50%;height:3px;background:#fff4;transform:translateY(-50%)}
+.lane .node{position:absolute;top:50%;width:.6em;height:.6em;border-radius:50%;background:#fff9;transform:translate(-50%,-50%)}
+.rvbox{margin-top:clamp(12px,3vh,28px);text-align:left}
+.rv{border-top:1px solid #ddd;padding:.5em 0}.q2{font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
+.btnrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}

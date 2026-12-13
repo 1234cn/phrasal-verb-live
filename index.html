@@ -7,8 +7,9 @@
 const app = $('app');
 const params = new URLSearchParams(location.search);
 let code = params.get('code') || '', pid = null, es = null, answered = false, myName = '';
+let practice = false, wait = null;                 // wait = function that redraws the "waiting for host" screen
 function joinScreen(err) {
-  clearTrack(); stopTimer();
+  clearTrack(); stopTimer(); practice = false;
   app.innerHTML = `<h1>Phrasal Verb Live</h1><div><input id="c" placeholder="Game code" inputmode="numeric" maxlength="6" value="${esc(code)}"><br><input id="n" placeholder="Your name" maxlength="16" value="${esc(myName)}"><br><button id="go">Join</button><p class="bad">${err ? esc(err) : ''}</p></div>`;
   $('go').onclick = async () => {
     code = $('c').value.trim(); myName = $('n').value;
@@ -20,20 +21,49 @@ function joinScreen(err) {
 function lockOptions(btn) {
   document.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x !== btn) x.classList.add('dim'); });
 }
+const pracBtn = '<button id="pr" class="sec">🧪 Practice while you wait</button>';
+
+// ----- practice mode (no timer, nothing is scored) -----
+async function nextPractice() {
+  const d = await post('/api/practice', { code, pid });
+  if (!practice || d.error) return;
+  let done = false;
+  app.innerHTML = `<div class="hd"><div class="small">🧪 Practice · no timer · not scored</div><button id="px" class="sec">Stop</button></div><div class="card">${promptHtml(d)}</div><div class="opts">${d.options.map((o, i) => `<button class="opt o${i}" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  $('px').onclick = stopPractice;
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (done || !practice) return; done = true;
+    const pick = +b.dataset.i, opts = d.options.map((v, i) => ({ verb: v, meanings: d.optMeanings[i], correct: i === d.correct }));
+    app.innerHTML = `<div class="hd"><div class="small">🧪 Practice</div><h2 class="${pick === d.correct ? 'good' : 'bad'}" style="color:#fff">${pick === d.correct ? '✅ Correct!' : '❌ Not quite'}</h2></div><div class="card">${headSentence({ kind: d.kind, sentence: d.sentence, meaning: d.meaning, options: opts })}<div class="small">Example: ${esc(d.example)}</div></div>${revealOpts(opts, pick)}<div class="btnrow"><button id="pn">Next question</button><button id="px" class="sec">Stop practising</button></div>`;
+    $('pn').onclick = nextPractice; $('px').onclick = stopPractice;
+  });
+}
+function startPractice() { practice = true; nextPractice(); }
+function stopPractice() { practice = false; if (wait) wait(); }
+const leavePractice = () => { practice = false; };
+
+function showLobby(d) {
+  wait = () => {
+    stopTimer(); clearTrack();
+    app.innerHTML = `<h1>You're in, ${esc(myName)}!</h1><p>${d.settings.mode === 'race' ? '🏁 Race mode' : 'Live quiz'} · waiting for the host to start…</p><div class="chips">${d.players.map(p => `<span>${esc(p)}</span>`).join('')}</div>${pracBtn}`;
+    $('pr').onclick = startPractice;
+  };
+  if (!practice) wait();
+}
+function showEnd(html) {
+  wait = () => { stopTimer(); app.innerHTML = html + pracBtn; $('pr').onclick = startPractice; };
+  leavePractice(); wait();
+}
 function connect() {
   if (es) es.close();
   es = new EventSource(`/api/events?code=${code}&pid=${pid}`);
   const on = (n, f) => es.addEventListener(n, e => f(JSON.parse(e.data)));
   es.addEventListener('gone', () => { es.close(); sessionStorage.removeItem('pv'); joinScreen('Game ended or not found. Rejoin with your name to continue.'); });
 
-  on('lobby', d => {
-    stopTimer(); clearTrack();
-    app.innerHTML = `<h1>You're in, ${esc(myName)}!</h1><p>${d.settings.mode === 'race' ? '🏁 Race mode' : 'Live quiz'} · waiting for the host to start…</p><div class="chips">${d.players.map(p => `<span>${esc(p)}</span>`).join('')}</div>`;
-  });
+  on('lobby', showLobby);
 
   // ----- classic mode -----
   on('question', d => {
-    answered = d.picked !== null && d.picked !== undefined;
+    leavePractice(); answered = d.picked !== null && d.picked !== undefined;
     app.innerHTML = `<div class="hd"><div class="small">Question ${d.n}/${d.total} · <span id="pg">${d.answered} / ${Math.max(d.active, d.answered)} answered</span></div><div id="num" class="num"></div></div>${barHtml(d.time, d.left)}${d.afk ? '<div class="banner">You were marked AFK. Tap an answer to rejoin.</div>' : ''}<div class="card">${promptHtml(d)}</div><div class="opts">${d.options.map((o, i) => `<button class="opt o${i} ${answered && d.picked !== i ? 'dim' : ''}" data-i="${i}" ${answered ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div><div id="st" class="small">${answered ? 'Answer locked in!' : ''}</div>`;
     runTimer(d.time, d.left);
     document.querySelectorAll('.opt').forEach(b => b.onclick = async () => {
@@ -45,19 +75,16 @@ function connect() {
   });
   on('progress', d => { const x = $('pg'); if (x) x.textContent = `${d.answered} / ${Math.max(d.active, d.answered)} answered`; });
   on('reveal', d => {
-    stopTimer(); const y = d.you || {};
+    leavePractice(); stopTimer(); const y = d.you || {};
     const msg = y.choice === null || y.choice === undefined ? '<h2 class="bad">Time\'s up!</h2>' : y.ok ? `<h2 class="good">Correct! +${y.pts}</h2>` : '<h2 class="bad">Not quite</h2>';
     app.innerHTML = `<div class="card">${msg}${headSentence(d)}<div>Score <b>${d.score}</b> · Rank <b>#${d.rank}</b> of ${d.of}</div></div>${d.afk ? '<div class="banner">You are marked AFK. Answer the next question to rejoin.</div>' : ''}${revealOpts(d.options, y.choice)}<div class="card lb"><b>Top 5</b>${boardHtml(d.top, myName)}</div><div class="small">${d.last ? 'Final results next…' : 'Next question coming…'}</div>`;
   });
-  on('end', d => {
-    stopTimer();
-    app.innerHTML = `<h1>Final results 🏆</h1><div class="card">${boardHtml(d.board, myName)}</div><p class="small">Waiting for the host to start a new game…</p>`;
-  });
+  on('end', d => showEnd(`<h1>Final results 🏆</h1><div class="card">${boardHtml(d.board, myName)}</div>${reviewHtml(d.review)}<p class="small">Waiting for the host to start a new game…</p>`));
 
   // ----- race mode -----
-  on('rp', d => drawTrack(d, myName));
+  on('rp', d => { leavePractice(); drawTrack(d, myName); });
   on('rq', d => {
-    stopTimer(); answered = false;
+    leavePractice(); stopTimer(); answered = false;
     app.innerHTML = `<div class="hd"><div class="small">Correct ${d.correct}/${d.total} · Penalties ${d.penalties}</div></div><div class="card">${promptHtml(d)}</div><div class="opts">${d.options.map((o, i) => `<button class="opt o${i}" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="st" class="small"></div>`;
     document.querySelectorAll('.opt').forEach(b => b.onclick = async () => {
       if (answered) return; answered = true; lockOptions(b); b.id = 'picked';
@@ -67,18 +94,15 @@ function connect() {
   });
   on('rok', d => { const b = $('picked'); if (b) { b.classList.remove('dim'); b.classList.add('okflash'); } });
   on('rw', d => {
-    answered = true;
+    leavePractice(); answered = true;
     app.innerHTML = `<div class="hd"><div class="small">❌ Wrong! Penalty…</div><div id="num" class="num"></div></div><div class="card">${headSentence(d)}</div>${revealOpts(d.options, d.picked)}<div class="small">That question will come back later.</div>`;
     countdown(d.left);
   });
   on('rf', d => {
-    stopTimer();
+    leavePractice(); stopTimer();
     app.innerHTML = `<h1>🏁 You finished #${d.place}!</h1><div class="card"><div class="q">Time ${fmt(d.time)}</div></div><p class="small">Waiting for the others…</p>`;
   });
-  on('rend', d => {
-    stopTimer();
-    app.innerHTML = `<h1>🏆 Race results</h1><div class="card">${rankHtml(d, myName)}</div><p class="small">Waiting for the host to start a new game…</p>`;
-  });
+  on('rend', d => showEnd(`<h1>🏆 Race results</h1><div class="card">${rankHtml(d, myName)}</div>${reviewHtml(d.review)}<p class="small">Waiting for the host to start a new game…</p>`));
 }
 const saved = JSON.parse(sessionStorage.getItem('pv') || 'null');
 if (saved && (!code || saved.code === code)) { code = saved.code; pid = saved.pid; myName = saved.name; connect(); } else joinScreen();
